@@ -1,0 +1,68 @@
+import { useNavigate } from "react-router";
+import { useRegister } from "../api/useRegister"
+import { z } from 'zod'
+import { schema } from "../model/schema";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { Button, Input, InputLabel, PasswordInput, TextInput } from "@mantine/core";
+import styles from './RegisterForm.module.scss';
+import { useMediaQuery } from "@mantine/hooks";
+
+type form = z.infer<typeof schema>
+
+export const RegisterForm = () => {
+    const isMobile = useMediaQuery('(max-width: 768px)');
+    const isTiny = useMediaQuery('(max-width: 480px)');
+    const size = isTiny ? 'sm' : isMobile ? 'md' : 'lg';
+
+    const {mutateAsync: registerUser} = useRegister();
+    const navigate = useNavigate();
+
+    const { register, formState: { errors }, handleSubmit, setError } = useForm<form>({
+        resolver: zodResolver(schema),
+        mode: 'onSubmit'
+    });
+
+    const onSubmit = async (data: form) => {
+        try{
+            await registerUser(data);
+            navigate('/login');
+        }
+        catch(e){
+            console.log(e);
+            setError('root', {
+                message: "Error to register user"
+            })
+        }
+    }
+    return(
+         <form onSubmit={handleSubmit(onSubmit)} className={styles.form}>
+            <h1>Welcome!</h1>
+            <div className={styles.input}>
+                <InputLabel size={size}>Name</InputLabel>
+                <TextInput size={size} {...register('name')} error={errors.name?.message}/>
+            </div>
+            <div className={styles.input}>
+                <InputLabel size={size}>Surname</InputLabel>
+                <TextInput size={size} {...register('surname')} error={errors.surname?.message}/>
+            </div>
+            <div className={styles.input}>
+                <InputLabel size={size}>Email</InputLabel>
+                <TextInput size={size} {...register('email')} error={errors.email?.message}/>
+            </div>
+            <div className={styles.input}>
+                <InputLabel size={size}>Password</InputLabel>
+                <PasswordInput size={size} {...register('password')} error={errors.password?.message}/>
+            </div>
+            <div className={styles.input}>
+                <InputLabel size={size}>Confirm password</InputLabel>
+                <PasswordInput size={size} {...register('confirmPassword')} error={errors.confirmPassword?.message}/>
+            </div>
+            <div className={styles.input}>
+                <Button size={size} className={styles.button} type='submit'>Register</Button>
+                <p className={styles.error}>{errors.root?.message}</p>
+            </div>
+            <p>Already have an account? <a href="/login">Login</a></p>
+        </form>
+    )
+}

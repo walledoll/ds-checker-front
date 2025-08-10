@@ -1,0 +1,33 @@
+.form{
+    .input{
+        width: 100%;
+    }
+    h1{
+        text-align: center;
+    }
+    .button{
+        background-color: #00AAE6;
+        width: 100%;
+    }
+    a{
+        color: #00AAE6;
+        text-decoration: none;
+    }
+    width: 32rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.875rem;
+    padding: 0 1rem;
+    @media (max-width: 768px){
+        h1{
+            font-size: 28px;
+        }
+        gap: 1rem;
+    }
+}
+
+.error{
+    color: #FA5252;
+}
