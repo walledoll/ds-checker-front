@@ -4,7 +4,7 @@ import { Header } from "@widgets/header";
 
 export const Layout = () => {
   return (
-    <AppShell padding="md" header={{ height: 60 }}>
+    <AppShell header={{ height: 60 }}>
       <AppShell.Header>
         <Header />
       </AppShell.Header>

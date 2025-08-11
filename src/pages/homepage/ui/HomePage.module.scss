@@ -1,2 +1,7 @@
 .wrapper {
+  min-height: calc(100dvh - var(--app-shell-header-height));
+  padding: 24px;
+  // display: flex;
+  // justify-content: center;
+  // align-items: center;
 }

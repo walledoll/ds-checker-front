@@ -1,0 +1,36 @@
+.list {
+  overflow-y: auto;
+  max-height: 200px;
+  margin-bottom: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+}
+
+.item {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 12px;
+
+  &:hover {
+    cursor: pointer;
+    background-color: var(--color-gray);
+  }
+}
+
+.deleteBtn {
+  margin-left: auto;
+  background-color: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  padding: 6px;
+  border-radius: 50%;
+
+  &:hover {
+    background-color: rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+  }
+}
