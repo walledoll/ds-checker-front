@@ -1,4 +1,4 @@
-import { Button, Card, Title } from "@mantine/core";
+import { Card, Title } from "@mantine/core";
 import { IconX } from "@tabler/icons-react";
 import styles from "./FilesList.module.scss";
 
@@ -24,9 +24,7 @@ export const FilesList = (props: Props) => {
         ))}
       </ul>
 
-      <Button size="lg" fullWidth>
-        ПРОВЕРИТЬ
-      </Button>
+      <button className={styles.checkBtn}>ПРОВЕРИТЬ</button>
     </Card>
   );
 };

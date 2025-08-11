@@ -1,5 +1,6 @@
-import { Box, Button, Card, Flex, Text, Title } from "@mantine/core";
+import { Box, Card, Flex, Text, Title } from "@mantine/core";
 import { FilesList } from "@widgets/files-list";
+import styles from "./FilesViewPage.module.scss";
 
 interface Props {
   files: File[];
@@ -33,9 +34,9 @@ export const FilesViewPage = (props: Props) => {
         <FilesList files={props.files} />
       </Flex>
 
-      <Button variant="outline" mt="xl" onClick={props.onBack} fullWidth>
+      <button className={styles.backBtn} onClick={props.onBack}>
         Вернуться назад
-      </Button>
+      </button>
     </div>
   );
 };

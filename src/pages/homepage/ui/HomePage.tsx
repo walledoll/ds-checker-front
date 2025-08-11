@@ -25,7 +25,9 @@ export const HomePage = () => {
   return (
     <div className={styles.wrapper}>
       {content === ContentView.DROPZONE && (
-        <DropzoneXML onFilesUpload={handleFilesUpload} />
+        <div className={styles.dropzone}>
+          <DropzoneXML onFilesUpload={handleFilesUpload} />
+        </div>
       )}
 
       {content === ContentView.FILES_VIEW && (
