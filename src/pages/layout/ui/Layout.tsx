@@ -1,9 +1,17 @@
-import styles from "./Layout.module.scss";
+import { Outlet } from "react-router";
+import { AppShell } from "@mantine/core";
+import { Header } from "@widgets/header";
 
-export const Layout = ({ children }: { children: React.ReactNode }) => {
+export const Layout = () => {
   return (
-    <main>
-      <div className={styles.wrapper}>{children}</div>
-    </main>
+    <AppShell padding="md" header={{ height: 60 }}>
+      <AppShell.Header>
+        <Header />
+      </AppShell.Header>
+
+      <AppShell.Main>
+        <Outlet />
+      </AppShell.Main>
+    </AppShell>
   );
 };
