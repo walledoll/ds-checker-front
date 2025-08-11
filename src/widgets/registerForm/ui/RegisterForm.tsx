@@ -7,6 +7,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { Button, Input, InputLabel, PasswordInput, TextInput } from "@mantine/core";
 import styles from './RegisterForm.module.scss';
 import { useMediaQuery } from "@mantine/hooks";
+import { ROUTES } from "@app/router";
 
 type form = z.infer<typeof schema>
 
@@ -26,7 +27,7 @@ export const RegisterForm = () => {
     const onSubmit = async (data: form) => {
         try{
             await registerUser(data);
-            navigate('/login');
+            navigate(ROUTES.LOGIN);
         }
         catch(e){
             console.log(e);
