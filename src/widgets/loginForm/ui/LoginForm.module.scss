@@ -1,0 +1,35 @@
+$color-error: #FA5252;
+$color-main: #00AAE6;
+
+.form{
+    .input{
+        width: 100%;
+    }
+    h1{
+        text-align: center;
+    }
+    .button{
+        background-color: $color-main;
+        width: 100%;
+    }
+    a{
+        color: $color-main;
+        text-decoration: none;
+    }
+    width: 32rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.875rem;
+    padding: 0 1rem;
+    @media (max-width: 768px){
+        h1{
+            font-size: 28px;
+        }
+    }
+}
+
+.error{
+    color: $color-error;
+}
