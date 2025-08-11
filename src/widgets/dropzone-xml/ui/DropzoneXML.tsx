@@ -8,7 +8,7 @@ interface Props {
 
 export const DropzoneXML = (props: Props) => {
   return (
-    <Dropzone
+    <Dropzone.FullScreen
       onDrop={props.onFilesUpload}
       onReject={(files) => console.log("rejected files", files)}
       maxSize={20 * 1024 ** 2}
@@ -48,6 +48,6 @@ export const DropzoneXML = (props: Props) => {
           </Text>
         </div>
       </Group>
-    </Dropzone>
+    </Dropzone.FullScreen>
   );
 };

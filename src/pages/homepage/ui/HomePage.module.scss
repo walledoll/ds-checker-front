@@ -2,10 +2,3 @@
   min-height: calc(100dvh - var(--app-shell-header-height));
   padding: 24px;
 }
-
-.dropzone {
-  min-height: calc(100dvh - var(--app-shell-header-height) - 48px);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
