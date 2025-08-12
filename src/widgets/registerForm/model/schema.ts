@@ -3,20 +3,20 @@ import { z } from 'zod';
 export const schema = z.object({
     name: z
         .string()
-        .min(2,'Name is too short'),
+        .min(2,'Имя слишком короткое'),
     surname: z
         .string()   
-        .min(2, 'Surname is too short'),
+        .min(2, 'Фамилия слишком короткое'),
     email: z    
-        .email('Invalid email'),
+        .email('Неверный формат почты'),
     password: z
         .string()
-        .min(5, 'Password is too short'),
+        .min(5, 'Пароль слишком короткий'),
     confirmPassword: z
         .string()
-        .min(5, 'Repeat password'),
+        .min(5, 'Повторите пароль'),
 })
 .refine((data) => data.password === data.confirmPassword,{
     path: ['confirmPassword'],
-    message: 'Passwords do not match'
+    message: 'Пароли не совпадают'
 })

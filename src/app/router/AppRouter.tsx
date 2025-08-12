@@ -5,6 +5,8 @@ import { Layout } from "@pages/layout";
 import { Login } from "@pages/login";
 import { Register } from "@pages/register";
 
+
+
 export const AppRouter = () => {
   return (
     <Routes>
