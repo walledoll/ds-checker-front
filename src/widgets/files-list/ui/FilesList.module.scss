@@ -1,0 +1,70 @@
+.list {
+  margin: 16px 0px;
+  overflow-y: auto;
+  max-height: 200px;
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  border-top: 1px solid var(--color-gray);
+  border-bottom: 1px solid var(--color-gray-light);
+}
+
+.item {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 12px;
+
+  &:hover {
+    cursor: pointer;
+    background-color: var(--color-gray);
+  }
+}
+
+.empty {
+  margin: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 12px;
+}
+
+.emptyText {
+  color: var(--color-gray);
+  display: flex;
+  gap: 20px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.deleteBtn {
+  margin-left: auto;
+  background-color: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  padding: 6px;
+  border-radius: 50%;
+
+  &:hover {
+    background-color: rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+  }
+}
+
+.checkBtn {
+  width: 100%;
+  padding: 12px 0;
+  background-color: var(--color-blue);
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  color: #fff;
+
+  &:hover {
+    background-color: var(--color-blue-hover);
+  }
+}
