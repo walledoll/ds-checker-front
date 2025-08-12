@@ -5,6 +5,8 @@ import { schema } from "../model/schema";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Button, Input, InputLabel, PasswordInput, TextInput } from "@mantine/core";
+//better - >
+//import { Button,  InputLabel, PasswordInput, TextInput } from "@mantine/core";
 import styles from './RegisterForm.module.scss';
 import { useMediaQuery } from "@mantine/hooks";
 import { ROUTES } from "@app/router";
