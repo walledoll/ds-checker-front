@@ -2,8 +2,8 @@ import { z } from 'zod'
 
 export const schema = z.object({
     email: z
-        .email('Invalid email!'),
+        .email('Неверный формат почты'),
     password: z
         .string()
-        .min(5, 'Password should be at least 5 characters!')
+        .min(5, 'Пароль слишком короткий')
 })

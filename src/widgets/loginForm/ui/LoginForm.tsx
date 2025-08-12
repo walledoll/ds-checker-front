@@ -27,7 +27,7 @@ export const LoginForm = () => {
             console.log(error);
             setError('root', {
                 type: 'manual',
-                message: 'Invalid email or password!'
+                message: 'Неправильные почта или пароль'
             })
         }
 
@@ -38,20 +38,20 @@ export const LoginForm = () => {
     });
     return (
         <form onSubmit={handleSubmit(onSubmit)} className={styles.form}>
-            <h1>Welcome Back!</h1>
+            <h1>С Возвращением!</h1>
             <div className={styles.input}>
-                <InputLabel size={size}>Email</InputLabel>
+                <InputLabel size={size}>Почта</InputLabel>
                 <TextInput size={size} {...register('email')} error={errors.email?.message}></TextInput>
             </div>
             <div className={styles.input}>
-                <InputLabel size={size}>Password</InputLabel>
+                <InputLabel size={size}>Пароль</InputLabel>
                 <PasswordInput size={size} {...register('password')} error={errors.password?.message}/>
             </div>
             <div className={styles.input}>
-                <Button size={size} type='submit' className={styles.button}>Login</Button>
+                <Button size={size} type='submit' className={styles.button}>Войти</Button>
                 <p className={styles.error}>{errors.root?.message}</p>
             </div>
-            <p>Do not have an account? <a href="/register">Register</a></p>
+            <p>Нет аккаунта? <a href="/register">Зарегистрироваться</a></p>
         </form>
     )
 }

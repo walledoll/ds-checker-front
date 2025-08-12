@@ -1,21 +1,23 @@
 import { DropzoneXML } from "@widgets/dropzone-xml";
 import styles from "./HomePage.module.scss";
-import { useRef, useState } from "react";
-import { Box, Card, Flex, Text, Title } from "@mantine/core";
+import { useRef } from "react";
+import { Box, Button, Card, Flex, Text, Title } from "@mantine/core";
 import { FileUploadButton } from "@widgets/file-upload-button";
 import { FilesList } from "@widgets/files-list";
+import { useFilesStore } from "@entities/file/model/store";
+import XMLViewer from "react-xml-viewer";
+import { IconTrash } from "@tabler/icons-react";
 
 export const HomePage = () => {
-  const [files, setFiles] = useState<File[]>([]);
+  const files = useFilesStore((state) => state.files);
+  const addFiles = useFilesStore((state) => state.addFiles);
+  const fileContent = useFilesStore((state) => state.fileContent);
+  const clearFiles = useFilesStore((state) => state.clearFiles);
   const openRef = useRef<() => void>(null);
-
-  const handleFilesUpload = (uploadedFiles: File[]) => {
-    setFiles((files) => [...files, ...uploadedFiles]);
-  };
 
   return (
     <div className={styles.wrapper}>
-      <DropzoneXML onFilesUpload={handleFilesUpload} openRef={openRef} />
+      <DropzoneXML onFilesUpload={addFiles} openRef={openRef} />
 
       <Title order={1} mb="xl" ta="center">
         ПРОВЕРКА ПОДПИСИ
@@ -34,19 +36,7 @@ export const HomePage = () => {
             </Text>
           </Box>
           <Box p="md">
-            <Text
-              size="sm"
-              style={{ fontFamily: "monospace", overflowX: "auto" }}
-            >
-              {`<?xml version="1.0" encoding="UTF-8"?>
-<bookstore>
-  <book category="cooking">
-    <title lang="en">Everyday Italian</title>
-    <author>Giada De Laurentiis</author>
-    <year>2005</year>
-    <price>30.00</price>
-  </book>`}
-            </Text>
+            <XMLViewer xml={fileContent} showLineNumbers collapsible/>
           </Box>
         </Card>
 
@@ -57,14 +47,15 @@ export const HomePage = () => {
           miw={{ base: "100%", md: "400px" }}
           w={{ base: "100%", md: "400px" }}
         >
-          <Title order={3} mb="md">
+          <Title order={3} mb="md" className={styles.title}>
             Загруженные документы
+            <Button style={{backgroundColor: "var(--color-blue)"}} onClick={clearFiles}><IconTrash/></Button>
           </Title>
 
           {files.length === 0 ? (
             <FileUploadButton openRef={openRef} />
           ) : (
-            <FilesList files={files} />
+            <FilesList openRef={openRef} files={files} />
           )}
         </Card>
       </Flex>
