@@ -9,26 +9,34 @@ interface Props {
   openRef: RefObject<(() => void) | null>;
 }
 
-export const FilesList = ({files, openRef}: Props) => {
+export const FilesList = ({ files, openRef }: Props) => {
   const removeFile = useFilesStore((state) => state.removeFile);
   const selectFile = useFilesStore((state) => state.selectFile);
   return (
     <>
       <ul className={styles.list}>
         {files.map((file, index) => (
-          <li className={styles.item} key={index + file.name} onClick={() => selectFile(index)}>
+          <li
+            className={styles.item}
+            key={index + file.name}
+            onClick={() => selectFile(index)}
+          >
             <span>{file.name}</span>
-            <button className={styles.deleteBtn} onClick={() => removeFile(index)}>
+            <button
+              className={styles.deleteBtn}
+              onClick={() => removeFile(index)}
+            >
               <IconX size="1rem" color="red" />
             </button>
           </li>
         ))}
       </ul>
       <Flex justify={"space-between"} gap={"md"}>
-        <button onClick={() => openRef.current?.()} className={styles.checkBtn}>ЗАГРУЗИТЬ</button>
+        <button onClick={() => openRef.current?.()} className={styles.checkBtn}>
+          ЗАГРУЗИТЬ
+        </button>
         <button className={styles.checkBtn}>ПРОВЕРИТЬ</button>
       </Flex>
-
     </>
   );
 };
