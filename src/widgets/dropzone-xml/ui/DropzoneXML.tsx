@@ -1,14 +1,17 @@
 import { Group, Text } from "@mantine/core";
 import { Dropzone } from "@mantine/dropzone";
 import { IconFile, IconUpload, IconX } from "@tabler/icons-react";
+import { RefObject } from "react";
 
 interface Props {
   onFilesUpload: (files: File[]) => void;
+  openRef: RefObject<(() => void) | null>;
 }
 
 export const DropzoneXML = (props: Props) => {
   return (
     <Dropzone.FullScreen
+      openRef={props.openRef}
       onDrop={props.onFilesUpload}
       onReject={(files) => console.log("rejected files", files)}
       maxSize={20 * 1024 ** 2}
