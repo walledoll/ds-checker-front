@@ -41,10 +41,11 @@ export const DropzoneXML = (props: Props) => {
 
         <div>
           <Text size="xl" inline>
-            Drag .xml files here or click to select files
+            Перетащите xml-файлы сюда
           </Text>
           <Text size="sm" c="dimmed" inline mt={7}>
-            Attach as many files as you like, each file should not exceed 20mb
+            Прикрепляйте столько файлов, сколько вам нравится, размер каждого
+            файла не должен превышать 20 Мб
           </Text>
         </div>
       </Group>

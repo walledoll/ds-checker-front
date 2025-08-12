@@ -12,11 +12,16 @@ export const FilesViewPage = (props: Props) => {
         ПРОВЕРКА ПОДПИСИ
       </Title>
 
-      <Flex justify="space-between" align="flex-start" gap={20}>
+      <Flex
+        direction={{ base: "column-reverse", md: "row" }}
+        justify="space-between"
+        align="flex-start"
+        gap={20}
+      >
         <Card withBorder shadow="sm" radius="md" p={0} w="100%">
           <Box p="md" style={{ backgroundColor: "var(--color-gray-light)" }}>
             <Text fw={500} size="sm">
-              Preview file
+              Предпросмотр
             </Text>
           </Box>
           <Box p="md">
