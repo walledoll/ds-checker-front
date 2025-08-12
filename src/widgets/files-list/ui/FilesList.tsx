@@ -1,25 +1,34 @@
 import { IconX } from "@tabler/icons-react";
 import styles from "./FilesList.module.scss";
+import { useFilesStore } from "@entities/file/model/store";
+import { Flex } from "@mantine/core";
+import { RefObject } from "react";
 
 interface Props {
   files: File[];
+  openRef: RefObject<(() => void) | null>;
 }
 
-export const FilesList = (props: Props) => {
+export const FilesList = ({files, openRef}: Props) => {
+  const removeFile = useFilesStore((state) => state.removeFile);
+  const selectFile = useFilesStore((state) => state.selectFile);
   return (
     <>
       <ul className={styles.list}>
-        {props.files.map((file, index) => (
-          <li className={styles.item} key={index + file.name}>
+        {files.map((file, index) => (
+          <li className={styles.item} key={index + file.name} onClick={() => selectFile(index)}>
             <span>{file.name}</span>
-            <button className={styles.deleteBtn}>
+            <button className={styles.deleteBtn} onClick={() => removeFile(index)}>
               <IconX size="1rem" color="red" />
             </button>
           </li>
         ))}
       </ul>
+      <Flex justify={"space-between"} gap={"md"}>
+        <button onClick={() => openRef.current?.()} className={styles.checkBtn}>ЗАГРУЗИТЬ</button>
+        <button className={styles.checkBtn}>ПРОВЕРИТЬ</button>
+      </Flex>
 
-      <button className={styles.checkBtn}>ПРОВЕРИТЬ</button>
     </>
   );
 };

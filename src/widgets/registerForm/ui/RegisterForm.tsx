@@ -32,38 +32,38 @@ export const RegisterForm = () => {
         catch(e){
             console.log(e);
             setError('root', {
-                message: "Error to register user"
+                message: "Ошибка при создании пользователя"
             })
         }
     }
     return(
          <form onSubmit={handleSubmit(onSubmit)} className={styles.form}>
-            <h1>Welcome!</h1>
+            <h1>Добро пожаловать!</h1>
             <div className={styles.input}>
-                <InputLabel size={size}>Name</InputLabel>
+                <InputLabel size={size}>Имя</InputLabel>
                 <TextInput size={size} {...register('name')} error={errors.name?.message}/>
             </div>
             <div className={styles.input}>
-                <InputLabel size={size}>Surname</InputLabel>
+                <InputLabel size={size}>Фамилия</InputLabel>
                 <TextInput size={size} {...register('surname')} error={errors.surname?.message}/>
             </div>
             <div className={styles.input}>
-                <InputLabel size={size}>Email</InputLabel>
+                <InputLabel size={size}>Почта</InputLabel>
                 <TextInput size={size} {...register('email')} error={errors.email?.message}/>
             </div>
             <div className={styles.input}>
-                <InputLabel size={size}>Password</InputLabel>
+                <InputLabel size={size}>Пароль</InputLabel>
                 <PasswordInput size={size} {...register('password')} error={errors.password?.message}/>
             </div>
             <div className={styles.input}>
-                <InputLabel size={size}>Confirm password</InputLabel>
+                <InputLabel size={size}>Повторите пароль</InputLabel>
                 <PasswordInput size={size} {...register('confirmPassword')} error={errors.confirmPassword?.message}/>
             </div>
             <div className={styles.input}>
-                <Button size={size} className={styles.button} type='submit'>Register</Button>
+                <Button size={size} className={styles.button} type='submit'>Зарегистрироваться</Button>
                 <p className={styles.error}>{errors.root?.message}</p>
             </div>
-            <p>Already have an account? <a href="/login">Login</a></p>
+            <p>Есть аккаунт? <a href="/login">Войти</a></p>
         </form>
     )
 }
