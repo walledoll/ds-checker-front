@@ -19,10 +19,6 @@ export const HomePage = () => {
     <div className={styles.wrapper}>
       <DropzoneXML onFilesUpload={addFiles} openRef={openRef} />
 
-      <Title order={1} mb="xl" ta="center">
-        ПРОВЕРКА ПОДПИСИ
-      </Title>
-
       <Flex
         direction={{ base: "column-reverse", md: "row" }}
         justify="space-between"
@@ -36,7 +32,7 @@ export const HomePage = () => {
             </Text>
           </Box>
           <Box p="md">
-            <XMLViewer xml={fileContent} showLineNumbers collapsible/>
+            <XMLViewer xml={fileContent} showLineNumbers collapsible />
           </Box>
         </Card>
 
@@ -49,7 +45,12 @@ export const HomePage = () => {
         >
           <Title order={3} mb="md" className={styles.title}>
             Загруженные документы
-            <Button style={{backgroundColor: "var(--color-blue)"}} onClick={clearFiles}><IconTrash/></Button>
+            <Button
+              style={{ backgroundColor: "var(--color-blue)" }}
+              onClick={clearFiles}
+            >
+              <IconTrash />
+            </Button>
           </Title>
 
           {files.length === 0 ? (

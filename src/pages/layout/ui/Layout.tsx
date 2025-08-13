@@ -6,7 +6,7 @@ import { Suspense } from "react";
 
 export const Layout = () => {
   return (
-    <AppShell header={{ height: 60 }}>
+    <AppShell header={{ height: 97 }}>
       <AppShell.Header>
         <Header />
       </AppShell.Header>
