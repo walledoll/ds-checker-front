@@ -1,6 +1,7 @@
 import { Outlet } from "react-router";
 import { AppShell } from "@mantine/core";
 import { Header } from "@widgets/header";
+import styles from "./Layout.module.scss";
 
 export const Layout = () => {
   return (
@@ -10,7 +11,9 @@ export const Layout = () => {
       </AppShell.Header>
 
       <AppShell.Main>
-        <Outlet />
+        <div className={styles.container}>
+          <Outlet />
+        </div>
       </AppShell.Main>
     </AppShell>
   );
