@@ -21,7 +21,7 @@ const user = {
 const tabs = [
   {
     value: "home",
-    label: "Проверка подписей",
+    label: "Проверка подписи",
     path: ROUTES.HOMEPAGE,
   },
   {

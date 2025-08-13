@@ -16,7 +16,7 @@ export const HomePage = () => {
   const openRef = useRef<() => void>(null);
 
   return (
-    <div className={styles.wrapper}>
+    <div>
       <DropzoneXML onFilesUpload={addFiles} openRef={openRef} />
 
       <Flex
