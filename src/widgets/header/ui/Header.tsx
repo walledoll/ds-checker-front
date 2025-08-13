@@ -10,7 +10,7 @@ import styles from "./Header.module.scss";
 import { useState } from "react";
 import cx from "clsx";
 import { IconChevronDown, IconLogout } from "@tabler/icons-react";
-import { useLocation, useNavigate, useParams } from "react-router";
+import { useLocation, useNavigate } from "react-router";
 import { ROUTES } from "@app/router";
 
 const user = {
@@ -34,13 +34,10 @@ const tabs = [
 export const Header = () => {
   const [userMenuOpened, setUserMenuOpened] = useState(false);
   const navigate = useNavigate();
-  const { tabValue } = useParams();
   const location = useLocation();
 
   const activeTab =
     tabs.find((tab) => tab.path === location.pathname)?.value || "home";
-
-  console.log(tabValue);
 
   const items = tabs.map((tab) => (
     <Tabs.Tab value={tab.value} key={tab.value}>
