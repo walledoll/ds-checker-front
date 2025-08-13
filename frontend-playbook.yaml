@@ -1,0 +1,15 @@
+- hosts: app_servers
+  become: yes
+  vars:
+    backend_image: "my-registry.com/project/backend:latest"
+    frontend_image: "{{ lookup('env','FRONTEND_IMAGE') }}"
+  tasks:
+    - name: Копировать docker-compose шаблон
+      template:
+        src: docker-compose.yaml.j2
+        dest: /opt/app/docker-compose.yaml
+
+    - name: Запустить только frontend
+      shell: docker compose up -d frontend
+      args:
+        chdir: /opt/app
