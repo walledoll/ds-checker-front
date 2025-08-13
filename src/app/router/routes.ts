@@ -1,5 +1,6 @@
 export const ROUTES = {
   HOMEPAGE: "/",
-  LOGIN: '/login',
-  REGISTER: '/register'
+  LOGIN: "/login",
+  REGISTER: "/register",
+  HISTORY_PAGE: "/history",
 };
