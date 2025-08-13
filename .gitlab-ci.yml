@@ -3,7 +3,7 @@ stages:
   - deploy
 
 variables:
-  DOCKER_IMAGE: "it-camp.innoca.local:5005/team38/frontend"
+  DOCKER_IMAGE: "it-camp.innoca.local:5005/team38/client"
 
 build_frontend:
   stage: build

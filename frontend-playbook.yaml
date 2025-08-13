@@ -2,7 +2,7 @@
   become: yes
   vars:
     backend_image: "it-camp.innoca.local:5005/team38/backend:latest"
-    frontend_image: "{{ lookup('env','FRONTEND_IMAGE') }}"
+    frontend_image: "{{ lookup('env','CLIENT_IMAGE') }}"
   tasks:
     - name: Копировать docker-compose шаблон
       template:
@@ -10,6 +10,6 @@
         dest: /opt/app/docker-compose.yaml
 
     - name: Запустить  frontend
-      shell: docker compose up -d frontend
+      shell: docker compose up -d client
       args:
         chdir: /opt/app
