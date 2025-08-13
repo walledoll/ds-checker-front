@@ -1,9 +1,4 @@
-.wrapper {
-  min-height: calc(100dvh - var(--app-shell-header-height));
-  padding: 24px;
-}
-
-.title{
+.title {
   display: flex;
   justify-content: space-around;
   align-items: center;
