@@ -4,7 +4,7 @@ import { useForm } from 'react-hook-form';
 import { schema } from '../model/schema';
 import z from 'zod';
 import { useNavigate } from 'react-router';
-import { useLogin } from '../api/useLogin';
+import { useLogin } from '@entities/session';
 import { Button, InputLabel, PasswordInput, TextInput } from '@mantine/core';
 import { useMediaQuery } from '@mantine/hooks';
 

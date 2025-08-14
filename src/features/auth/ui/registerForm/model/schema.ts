@@ -11,10 +11,10 @@ export const schema = z.object({
         .email('Неверный формат почты'),
     password: z
         .string()
-        .min(5, 'Пароль слишком короткий'),
+        .min(8, 'Пароль слишком короткий'),
     confirmPassword: z
         .string()
-        .min(5, 'Повторите пароль'),
+        .min(8, 'Повторите пароль'),
 })
 .refine((data) => data.password === data.confirmPassword,{
     path: ['confirmPassword'],

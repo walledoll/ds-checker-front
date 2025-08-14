@@ -1,12 +1,10 @@
 import { useNavigate } from "react-router";
-import { useRegister } from "../api/useRegister"
+import { useRegister } from "@entities/session"
 import { z } from 'zod'
 import { schema } from "../model/schema";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Button, Input, InputLabel, PasswordInput, TextInput } from "@mantine/core";
-//better - >
-//import { Button,  InputLabel, PasswordInput, TextInput } from "@mantine/core";
+import { Button, InputLabel, PasswordInput, TextInput } from "@mantine/core";
 import styles from './RegisterForm.module.scss';
 import { useMediaQuery } from "@mantine/hooks";
 import { ROUTES } from "@app/router";
@@ -28,7 +26,11 @@ export const RegisterForm = () => {
 
     const onSubmit = async (data: form) => {
         try{
-            await registerUser(data);
+            const {confirmPassword, name, surname, ...newData} = data;
+            await registerUser({
+                fullName: name + ' ' + surname,
+                ...newData
+            });
             navigate(ROUTES.LOGIN);
         }
         catch(e){

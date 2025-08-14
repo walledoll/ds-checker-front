@@ -1,4 +1,4 @@
-import { refresh } from "@entities/user/api/auth"
+/*import { refresh } from "@entities/user/api/auth"
 import { useQuery } from "@tanstack/react-query"
 
 export const useRefresh = () => {
@@ -9,3 +9,4 @@ export const useRefresh = () => {
         }
     )
 }
+    */
