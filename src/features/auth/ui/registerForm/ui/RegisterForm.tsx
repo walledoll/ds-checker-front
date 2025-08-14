@@ -4,7 +4,7 @@ import { z } from 'zod'
 import { schema } from "../model/schema";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Button, InputLabel, PasswordInput, TextInput } from "@mantine/core";
+import { Button, Checkbox, InputLabel, PasswordInput, TextInput } from "@mantine/core";
 import styles from './RegisterForm.module.scss';
 import { useMediaQuery } from "@mantine/hooks";
 import { ROUTES } from "@app/router";
@@ -63,6 +63,27 @@ export const RegisterForm = () => {
                 <InputLabel size={size}>Повторите пароль</InputLabel>
                 <PasswordInput size={size} {...register('confirmPassword')} error={errors.confirmPassword?.message}/>
             </div>
+            <Checkbox
+                style={{
+                    input:{
+                        "&:cheched":{
+                            backgroundColor:"var(--color-blue)"
+                        }
+                    }
+                }}
+                label={
+                <small className={styles.checkbox}>
+                    Я даю согласие на обработку персональных данных. В соответствии с законодательством РФ, данные могут передаваться уполномоченным третьим лицам по запросу, предусмотренному законом.
+                </small>
+                }
+                {...register("confirmAgreement")}
+                error={
+                    <small>
+                        {errors.confirmAgreement?.message}
+                    </small>
+                }
+                mt="md"
+            />
             <div className={styles.input}>
                 <Button size={size} className={styles.button} type='submit'>Зарегистрироваться</Button>
                 <p className={styles.error}>{errors.root?.message}</p>
