@@ -34,7 +34,7 @@ export const register = async (user: User): Promise<{token: string}> => {
     return data;
 }
 
-export const logout = async (): Promise<void> => {
+/*export const logout = async (): Promise<void> => {
     const res = await fetch(`${API_URL}/logout`,
         {
             method: "POST",
@@ -51,3 +51,4 @@ export const refresh = async (): Promise<{message: string}> => {
         throw new Error("Error to refresh token");
     return res.json();
 }
+*/

@@ -16,17 +16,4 @@ export class TokenService{
             return null;
         return `Bearer ${token}`;
     }
-    static isValid(): boolean {
-    const token = TokenService.get();
-    if (!token) return false;
-
-    try {
-      const payload = JSON.parse(atob(token.split('.')[1]));
-      const exp = payload.exp * 1000; 
-      return Date.now() < exp; 
-    } catch {
-      return false;
-    }
-    }
-
 }
