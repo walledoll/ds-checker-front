@@ -43,6 +43,8 @@ export const useFilesStore = create<FileStore>((set, get) => ({
     selectFile: (index) => {
         const { files } = get();
         const file = files[index];
+        if (!file) return;
+
         const reader = new FileReader();
         reader.onload = () => {
             get().setFileContent(reader.result as string);
