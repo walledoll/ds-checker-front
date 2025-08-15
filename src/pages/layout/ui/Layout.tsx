@@ -8,7 +8,7 @@ export const Layout = () => {
   return (
     <AppShell header={{ height: 97 }}>
       <AppShell.Header>
-        <Header />
+        <Header protect/>
       </AppShell.Header>
 
       <AppShell.Main>

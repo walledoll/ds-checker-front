@@ -1,16 +1,12 @@
-import { JSX } from "react";
-import { useRefresh } from "../api/useRefresh";
-import { Loader } from "@mantine/core";
-import { Navigate, useLocation } from "react-router";
+import { Navigate, Outlet, useLocation } from "react-router";
 import { ROUTES } from "@app/router";
+import { TokenService } from "@entities/session/libs/token";
 
-export const ProtectedRoute = ({children}: { children: JSX.Element }) => {
-    const {data: refresh, isLoading, error} = useRefresh();
+export const ProtectedRoute = () => {
     const location = useLocation();
-    if(isLoading)
-        return <Loader size="xl"/>;
-    if (error || !refresh) {
+    const isAuthenticated = TokenService.get();
+    if (!isAuthenticated) {
         return <Navigate to={ROUTES.LOGIN} state={{ from: location }} replace />;
     }
-    return children;
+    return <Outlet />;
 }

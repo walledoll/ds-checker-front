@@ -1,4 +1,4 @@
-import { RegisterForm } from '@widgets/registerForm/ui/RegisterForm'
+import { RegisterForm } from 'src/features/auth/ui/registerForm/ui/RegisterForm'
 import styles from './Register.module.scss'
 
 export const Register = () => {

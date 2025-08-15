@@ -1,4 +1,4 @@
-import { LoginForm } from '@widgets/loginForm';
+import { LoginForm } from 'src/features/auth/ui/loginForm';
 import styles from './Login.module.scss';
 
 

@@ -4,8 +4,13 @@
   margin-bottom: 120px;
 }
 
+.noMargin {
+  margin-bottom: 0;
+}
+
 .logo {
   height: 30px;
+  cursor: pointer;
 }
 
 .mainSection {
@@ -53,5 +58,15 @@
     background-color: var(--mantine-color-white);
     border-color: var(--mantine-color-gray-2);
     border-bottom-color: transparent;
+  }
+}
+
+.verify{
+  font-size: 20px;
+  @media (max-width: 768px) {
+    font-size: 12px;
+  }
+  @media (max-width: 344px) {
+    font-size: 10px;
   }
 }

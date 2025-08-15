@@ -13,6 +13,11 @@ import { IconChevronDown, IconLogout } from "@tabler/icons-react";
 import { useLocation, useNavigate } from "react-router";
 import { ROUTES } from "@app/router";
 
+interface HeaderProps{
+  protect?: boolean;
+  noMargin?: boolean;
+}
+
 const user = {
   name: "Jane Spoonfighter",
   email: "janspoon@fighter.dev",
@@ -31,7 +36,7 @@ const tabs = [
   },
 ];
 
-export const Header = () => {
+export const Header = ({protect, noMargin}: HeaderProps) => {
   const [userMenuOpened, setUserMenuOpened] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
@@ -46,7 +51,7 @@ export const Header = () => {
   ));
 
   return (
-    <header className={styles.header}>
+    <header  className={cx(styles.header, { [styles.noMargin]: noMargin })}>
       <Container className={styles.mainSection} size={"1280px"}>
         <Group justify="space-between">
           <img
@@ -54,56 +59,62 @@ export const Header = () => {
             draggable={false}
             src="/logos/SignCheckLogo.png"
             alt="Logo"
+            onClick={() => navigate(ROUTES.HOMEPAGE)}
           />
-
-          <Menu
-            width={260}
-            position="bottom-end"
-            transitionProps={{ transition: "pop-top-right" }}
-            onClose={() => setUserMenuOpened(false)}
-            onOpen={() => setUserMenuOpened(true)}
-            withinPortal
-          >
-            <Menu.Target>
-              <UnstyledButton
-                className={cx(styles.user, {
-                  [styles.userActive]: userMenuOpened,
-                })}
-              >
-                <Group gap={7}>
-                  <Text fw={500} size="sm" lh={1} mr={3} p={10}>
-                    {user.name}
-                  </Text>
-                  <IconChevronDown size={12} stroke={1.5} />
-                </Group>
-              </UnstyledButton>
-            </Menu.Target>
-            <Menu.Dropdown>
-              <Menu.Item leftSection={<IconLogout size={16} stroke={1.5} />}>
-                Выйти
-              </Menu.Item>
-            </Menu.Dropdown>
-          </Menu>
+          {protect ?
+            <Menu
+              width={260}
+              position="bottom-end"
+              transitionProps={{ transition: "pop-top-right" }}
+              onClose={() => setUserMenuOpened(false)}
+              onOpen={() => setUserMenuOpened(true)}
+              withinPortal
+            >
+              <Menu.Target>
+                <UnstyledButton
+                  className={cx(styles.user, {
+                    [styles.userActive]: userMenuOpened,
+                  })}
+                >
+                  <Group gap={7}>
+                    <Text fw={500} size="sm" lh={1} mr={3} p={10}>
+                      {user.name}
+                    </Text>
+                    <IconChevronDown size={12} stroke={1.5} />
+                  </Group>
+                </UnstyledButton>
+              </Menu.Target>
+              <Menu.Dropdown>
+                <Menu.Item leftSection={<IconLogout size={16} stroke={1.5} />}>
+                  Выйти
+                </Menu.Item>
+              </Menu.Dropdown>
+            </Menu>
+            :
+            <h1 className={styles.verify}>Быстрая проверка цифровых подписей</h1>
+          }
         </Group>
       </Container>
-
-      <Container size={"1280px"}>
-        <Tabs
-          value={activeTab}
-          variant="outline"
-          onChange={(value) => {
-            const tab = tabs.find((t) => t.value === value);
-            if (tab) navigate(tab.path);
-          }}
-          classNames={{
-            root: styles.tabs,
-            list: styles.tabsList,
-            tab: styles.tab,
-          }}
-        >
-          <Tabs.List>{items}</Tabs.List>
-        </Tabs>
-      </Container>
+      {protect &&
+        <Container size={"1280px"}>
+          <Tabs
+            value={activeTab}
+            variant="outline"
+            onChange={(value) => {
+              const tab = tabs.find((t) => t.value === value);
+              if (tab) navigate(tab.path);
+            }}
+            classNames={{
+              root: styles.tabs,
+              list: styles.tabsList,
+              tab: styles.tab,
+            }}
+          >
+            <Tabs.List>{items}</Tabs.List>
+          </Tabs>
+        </Container>
+      }
+      
     </header>
   );
 };
