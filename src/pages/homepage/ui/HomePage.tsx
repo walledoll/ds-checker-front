@@ -38,7 +38,7 @@ export const HomePage = () => {
             {selectedFileIndex !== null ? (
               <XMLViewer xml={fileContent} showLineNumbers collapsible />
             ) : (
-              <Text fw={500} size="sm" color="dimmed">
+              <Text fw={500} size="sm" c="dimmed">
                 Выберите файл
               </Text>
             )}
