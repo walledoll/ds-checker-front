@@ -28,7 +28,9 @@
 }
 
 .name {
-  word-break: break-all;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .deleteBtn {
