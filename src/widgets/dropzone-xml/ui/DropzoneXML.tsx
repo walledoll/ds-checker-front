@@ -2,6 +2,7 @@ import { Group, Text } from "@mantine/core";
 import { Dropzone } from "@mantine/dropzone";
 import { IconFile, IconUpload, IconX } from "@tabler/icons-react";
 import { RefObject } from "react";
+import { toast } from "react-toastify";
 
 interface Props {
   onFilesUpload: (files: File[]) => void;
@@ -12,8 +13,31 @@ export const DropzoneXML = (props: Props) => {
   return (
     <Dropzone.FullScreen
       openRef={props.openRef}
-      onDrop={props.onFilesUpload}
-      onReject={(files) => console.log("rejected files", files)}
+      onDrop={(files) => {
+        props.onFilesUpload(files);
+
+        files.forEach((file) => {
+          toast.success(
+            <div>
+              <strong>"{file.name}"</strong> успешно загружен
+            </div>,
+            {
+              autoClose: 2000,
+            }
+          );
+        });
+      }}
+      onReject={(files) => {
+        files.forEach((obj) => {
+          toast.error(
+            <div>
+              <strong>"{obj.file.name}"</strong> не удалось загрузить
+            </div>
+          );
+        });
+
+        console.log("rejected files", files);
+      }}
       maxSize={20 * 1024 ** 2}
       accept={["text/xml"]}
       radius="md"
