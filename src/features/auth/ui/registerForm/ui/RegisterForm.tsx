@@ -26,7 +26,7 @@ export const RegisterForm = () => {
 
     const onSubmit = async (data: form) => {
         try{
-            const {confirmPassword, name, surname, ...newData} = data;
+            const {confirmPassword, name, surname, confirmAgreement,  ...newData} = data;
             await registerUser({
                 fullName: name + ' ' + surname,
                 ...newData
