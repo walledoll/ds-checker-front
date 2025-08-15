@@ -13,6 +13,7 @@ export const HomePage = () => {
   const addFiles = useFilesStore((state) => state.addFiles);
   const fileContent = useFilesStore((state) => state.fileContent);
   const clearFiles = useFilesStore((state) => state.clearFiles);
+  const selectedFileIndex = useFilesStore((state) => state.selectedFileIndex);
   const openRef = useRef<() => void>(null);
 
   return (
@@ -28,11 +29,19 @@ export const HomePage = () => {
         <Card withBorder shadow="sm" radius="md" p={0} w="100%">
           <Box p="md" style={{ backgroundColor: "var(--color-gray-light)" }}>
             <Text fw={500} size="sm">
-              Предпросмотр
+              Предпросмотр{" "}
+              {selectedFileIndex !== null &&
+                `(${files[selectedFileIndex]?.name})`}
             </Text>
           </Box>
           <Box p="md">
-            <XMLViewer xml={fileContent} showLineNumbers collapsible />
+            {selectedFileIndex !== null ? (
+              <XMLViewer xml={fileContent} showLineNumbers collapsible />
+            ) : (
+              <Text fw={500} size="sm" color="dimmed">
+                Выберите файл
+              </Text>
+            )}
           </Box>
         </Card>
 
@@ -45,12 +54,14 @@ export const HomePage = () => {
         >
           <Title order={3} mb="md" className={styles.title}>
             Загруженные документы
-            <Button
-              style={{ backgroundColor: "var(--color-blue)" }}
-              onClick={clearFiles}
-            >
-              <IconTrash />
-            </Button>
+            {files.length > 0 && (
+              <Button
+                style={{ backgroundColor: "var(--color-blue)" }}
+                onClick={clearFiles}
+              >
+                <IconTrash />
+              </Button>
+            )}
           </Title>
 
           {files.length === 0 ? (
