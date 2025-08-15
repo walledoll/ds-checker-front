@@ -15,11 +15,20 @@
   gap: 10px;
   align-items: center;
   padding: 12px;
+  border-bottom: 1px solid var(--color-gray-light);
 
   &:hover {
     cursor: pointer;
     background-color: var(--color-gray-light);
   }
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.name {
+  word-break: break-all;
 }
 
 .deleteBtn {
@@ -54,4 +63,6 @@
 
 .selected {
   background-color: var(--color-gray-light);
+  outline: 1px solid var(--color-gray);
+  outline-offset: -1px;
 }

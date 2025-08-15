@@ -26,7 +26,7 @@ export const FilesList = ({ files, openRef }: Props) => {
             key={index + file.name}
             onClick={() => selectFile(index)}
           >
-            <span>{file.name}</span>
+            <span className={styles.name}>{file.name}</span>
             <button
               className={styles.deleteBtn}
               onClick={() => removeFile(index)}
