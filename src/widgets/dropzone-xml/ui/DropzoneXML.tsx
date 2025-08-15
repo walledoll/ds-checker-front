@@ -1,5 +1,5 @@
 import { Group, Text } from "@mantine/core";
-import { Dropzone } from "@mantine/dropzone";
+import { Dropzone, FileRejection } from "@mantine/dropzone";
 import { IconFile, IconUpload, IconX } from "@tabler/icons-react";
 import { RefObject } from "react";
 import { toast } from "react-toastify";
@@ -10,34 +10,36 @@ interface Props {
 }
 
 export const DropzoneXML = (props: Props) => {
+  const handleDrop = (files: File[]) => {
+    props.onFilesUpload(files);
+
+    files.forEach((file) => {
+      toast.success(
+        <div>
+          <strong>"{file.name}"</strong> успешно загружен
+        </div>,
+        {
+          autoClose: 2000,
+        }
+      );
+    });
+  };
+
+  const handleReject = (files: FileRejection[]) => {
+    files.forEach((obj) => {
+      toast.error(
+        <div>
+          <strong>"{obj.file.name}"</strong> не удалось загрузить
+        </div>
+      );
+    });
+  };
+
   return (
     <Dropzone.FullScreen
       openRef={props.openRef}
-      onDrop={(files) => {
-        props.onFilesUpload(files);
-
-        files.forEach((file) => {
-          toast.success(
-            <div>
-              <strong>"{file.name}"</strong> успешно загружен
-            </div>,
-            {
-              autoClose: 2000,
-            }
-          );
-        });
-      }}
-      onReject={(files) => {
-        files.forEach((obj) => {
-          toast.error(
-            <div>
-              <strong>"{obj.file.name}"</strong> не удалось загрузить
-            </div>
-          );
-        });
-
-        console.log("rejected files", files);
-      }}
+      onDrop={handleDrop}
+      onReject={handleReject}
       maxSize={20 * 1024 ** 2}
       accept={["text/xml"]}
       radius="md"
