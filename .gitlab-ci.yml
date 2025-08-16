@@ -47,4 +47,4 @@ deploy_frontend:
     - ansible-playbook -i inventory.ini frontend-playbook.yaml
       --extra-vars "FRONTEND_IMAGE=$DOCKER_IMAGE:latest"
   only:
-    - tags
+    - main
