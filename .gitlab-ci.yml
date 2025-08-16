@@ -31,7 +31,7 @@ deploy_frontend:
     - chmod 644 ~/.ssh/known_hosts
     - export ANSIBLE_HOST_KEY_CHECKING=False
   script:
-    - ansible-playbook -i ../deployment/inventory.ini frontend-playbook.yml
+    - ansible-playbook -i ../deployment/inventory.ini frontend-playbook.yaml
       --extra-vars "FRONTEND_IMAGE=$DOCKER_IMAGE:latest"
   only:
     - main
