@@ -14,7 +14,7 @@ lint:
     - npm install
     - npx eslint .
   only:
-    - main
+    - tags
 
 build_frontend:
   stage: build
