@@ -12,7 +12,7 @@ build_frontend:
     - docker build -t $DOCKER_IMAGE:$CI_COMMIT_SHA .
     - docker push $DOCKER_IMAGE:$CI_COMMIT_SHA
   only:
-    - main
+    - tags
 
 deploy_frontend:
   stage: deploy
@@ -34,4 +34,4 @@ deploy_frontend:
     - ansible-playbook -i ../deployment/inventory.ini frontend-playbook.yaml
       --extra-vars "FRONTEND_IMAGE=$DOCKER_IMAGE:latest"
   only:
-    - main
+    - tags
