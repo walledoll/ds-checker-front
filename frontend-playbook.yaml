@@ -16,6 +16,6 @@
         dest: /opt/app/docker-compose.yaml
 
     - name: Запустить  frontend
-      shell: docker-compose up -d frontend
+      shell: docker-compose up -d frontend --force-recreate
       args:
         chdir: /opt/app
