@@ -1,9 +1,9 @@
-import { Navigate, Outlet, useLocation } from "react-router";
-import { ROUTES } from "@app/router";
-import { TokenService } from "@entities/session/libs/token";
-import { useAuthMe } from "@entities/session/model/useAuth";
-import { Loader } from "@mantine/core";
-import styles from "./ProtectedRoute.module.scss";
+import { Navigate, Outlet, useLocation } from 'react-router';
+import { ROUTES } from '@app/router';
+import { TokenService } from '@entities/session/libs/token';
+import { useAuthMe } from '@entities/session/model/useAuth';
+import { Loader } from '@mantine/core';
+import styles from './ProtectedRoute.module.scss';
 
 export const ProtectedRoute = () => {
   const location = useLocation();

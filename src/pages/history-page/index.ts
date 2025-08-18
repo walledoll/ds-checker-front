@@ -1,1 +1,1 @@
-export { HistoryPageAsync } from "./ui/HistoryPage.async";
+export { HistoryPageAsync } from './ui/HistoryPage.async';

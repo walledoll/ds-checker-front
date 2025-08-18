@@ -1,12 +1,12 @@
-import { User } from "@entities/user/model/types";
-import { TokenService } from "../libs/token";
+import { User } from '@entities/user/model/types';
+import { TokenService } from '../libs/token';
 
 export const login = async (
-  user: Pick<User, "email" | "password">
+  user: Pick<User, 'email' | 'password'>,
 ): Promise<{ token: string }> => {
   const res = await fetch(`${import.meta.env.VITE_API_URL}/auth/login`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(user),
   });
   if (!res.ok) {
@@ -19,8 +19,8 @@ export const login = async (
 
 export const register = async (user: User): Promise<{ token: string }> => {
   const res = await fetch(`${import.meta.env.VITE_API_URL}/auth/registration`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(user),
   });
   if (!res.ok) throw new Error(`Error to register ${user.fullName}`);
@@ -42,16 +42,16 @@ export const register = async (user: User): Promise<{ token: string }> => {
 */
 
 export const authMe = async () => {
-  const res = await fetch(`${import.meta.env.VITE_API_URL}/users/me`, 
+  const res = await fetch(
+    `${import.meta.env.VITE_API_URL}/users/me`,
 
-        {
-            headers: {
-                "Authorization": `Bearer ${TokenService.get()}`,
-                'Content-Type': 'application/json'
-            }
-        }
-    );
-    if(!res.ok)
-        throw new Error("Error to refresh token");
-    return res.json();
-}
+    {
+      headers: {
+        'Authorization': `Bearer ${TokenService.get()}`,
+        'Content-Type': 'application/json',
+      },
+    },
+  );
+  if (!res.ok) throw new Error('Error to refresh token');
+  return res.json();
+};

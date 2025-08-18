@@ -1,1 +1,1 @@
-export {useLogin, useRegister} from './model/useAuth'
+export { useLogin, useRegister } from './model/useAuth';

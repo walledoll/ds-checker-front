@@ -1,3 +1,3 @@
-import { lazy } from "react";
+import { lazy } from 'react';
 
-export const HistoryPageAsync = lazy(() => import("./HistoryPage.tsx"));
+export const HistoryPageAsync = lazy(() => import('./HistoryPage.tsx'));

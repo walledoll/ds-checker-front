@@ -1,1 +1,1 @@
-export { HistoryTable } from "./ui/HistoryTable";
+export { HistoryTable } from './ui/HistoryTable';
