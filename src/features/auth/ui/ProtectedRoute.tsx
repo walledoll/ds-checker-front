@@ -8,11 +8,12 @@ import styles from "./ProtectedRoute.module.scss";
 export const ProtectedRoute = () => {
   const location = useLocation();
   const isAuthenticated = TokenService.get();
+  const { error, isLoading } = useAuthMe();
   if (!isAuthenticated) {
     return <Navigate to={ROUTES.LOGIN} state={{ from: location }} replace />;
   }
 
-  const { error, isLoading } = useAuthMe();
+
 
   if (isLoading) {
     return (

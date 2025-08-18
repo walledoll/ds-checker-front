@@ -42,12 +42,16 @@ export const register = async (user: User): Promise<{ token: string }> => {
 */
 
 export const authMe = async (): Promise<{}> => {
-  const res = await fetch(`${import.meta.env.VITE_API_URL}/users/me`, {
-    headers: {
-      Authorization: `Bearer ${TokenService.get()}`,
-      "Content-Type": "application/json",
-    },
-  });
-  if (!res.ok) throw new Error("Error to refresh token");
-  return res.json();
-};
+  const res = await fetch(`${import.meta.env.VITE_API_URL}/users/me`, 
+        {
+            headers: {
+                "Authorization": `Bearer ${TokenService.get()}`,
+                'Content-Type': 'application/json'
+            }
+        }
+    );
+    if(!res.ok)
+        throw new Error("Error to refresh token");
+    return res.json();
+}
+

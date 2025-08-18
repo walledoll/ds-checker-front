@@ -4,7 +4,6 @@ import { useFilesStore } from "@entities/file/model/store";
 import { Flex } from "@mantine/core";
 import clsx from "clsx";
 import { useUploadDocs } from "@entities/file/model/useDocs";
-import { toast } from "react-toastify";
 
 interface Props {
   files: File[];
@@ -15,7 +14,7 @@ export const FilesList = ({ files}: Props) => {
   const selectFile = useFilesStore((state) => state.selectFile);
   const selectedFileIndex = useFilesStore((state) => state.selectedFileIndex);
   
-  const {mutate: upload, error} = useUploadDocs();
+  const {mutate: upload} = useUploadDocs();
 
   const handleUploadClick = async () => {
     try{
