@@ -1,10 +1,12 @@
 import { User } from '@entities/user/model/types';
 import { TokenService } from '../libs/token';
 
+const API_URL = import.meta.env.VITE_API_URL;
+
 export const login = async (
   user: Pick<User, 'email' | 'password'>,
 ): Promise<{ token: string }> => {
-  const res = await fetch(`${import.meta.env.VITE_API_URL}/auth/login`, {
+  const res = await fetch(`${API_URL}/auth/login`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(user),
@@ -18,7 +20,7 @@ export const login = async (
 };
 
 export const register = async (user: User): Promise<{ token: string }> => {
-  const res = await fetch(`${import.meta.env.VITE_API_URL}/auth/registration`, {
+  const res = await fetch(`${API_URL}/auth/registration`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(user),
@@ -43,7 +45,7 @@ export const register = async (user: User): Promise<{ token: string }> => {
 
 export const authMe = async () => {
   const res = await fetch(
-    `${import.meta.env.VITE_API_URL}/users/me`,
+    `${API_URL}/users/me`,
 
     {
       headers: {
