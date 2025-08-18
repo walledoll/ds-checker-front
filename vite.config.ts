@@ -9,7 +9,7 @@ export default defineConfig({
     proxy: {
       // Прокси для всех запросов, начинающихся с /api
       '/api': {
-        target: 'http://localhost:5000', // Порт вашего бэкенда
+        target: 'http://bcakend:8080', // Порт вашего бэкенда
         changeOrigin: true,
       }
     }
