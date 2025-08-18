@@ -9,7 +9,7 @@ export default defineConfig({
     proxy: {
       // Прокси для всех запросов, начинающихся с /api
       '/api': {
-        target: 'http://bcakend:8080', // Порт вашего бэкенда
+        target: 'http://backend:8080', // Порт вашего бэкенда
         changeOrigin: true,
       }
     }
