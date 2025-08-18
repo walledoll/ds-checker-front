@@ -38,11 +38,10 @@ export const RegisterForm = () => {
 
   const onSubmit = async (data: form) => {
     try {
-      const { confirmPassword, name, surname, confirmAgreement, ...newData } =
-        data;
       await registerUser({
-        fullName: name + " " + surname,
-        ...newData,
+        fullName: data.name + " " + data.surname,
+        email: data.email,
+        password: data.password
       });
       navigate(ROUTES.LOGIN);
 
