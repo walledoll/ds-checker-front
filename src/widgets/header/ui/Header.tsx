@@ -5,44 +5,44 @@ import {
   Tabs,
   Text,
   UnstyledButton,
-} from "@mantine/core";
-import styles from "./Header.module.scss";
-import { useState } from "react";
-import cx from "clsx";
-import { IconChevronDown, IconLogout } from "@tabler/icons-react";
-import { useLocation, useNavigate } from "react-router";
-import { ROUTES } from "@app/router";
+} from '@mantine/core';
+import styles from './Header.module.scss';
+import { useState } from 'react';
+import cx from 'clsx';
+import { IconChevronDown, IconLogout } from '@tabler/icons-react';
+import { useLocation, useNavigate } from 'react-router';
+import { ROUTES } from '@app/router';
 
-interface HeaderProps{
+interface HeaderProps {
   protect?: boolean;
   noMargin?: boolean;
 }
 
 const user = {
-  name: "Jane Spoonfighter",
-  email: "janspoon@fighter.dev",
+  name: 'Jane Spoonfighter',
+  email: 'janspoon@fighter.dev',
 };
 
 const tabs = [
   {
-    value: "home",
-    label: "Проверка подписи",
+    value: 'home',
+    label: 'Проверка подписи',
     path: ROUTES.HOMEPAGE,
   },
   {
-    value: "history",
-    label: "История проверок",
+    value: 'history',
+    label: 'История проверок',
     path: ROUTES.HISTORY_PAGE,
   },
 ];
 
-export const Header = ({protect, noMargin}: HeaderProps) => {
+export const Header = ({ protect, noMargin }: HeaderProps) => {
   const [userMenuOpened, setUserMenuOpened] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
 
   const activeTab =
-    tabs.find((tab) => tab.path === location.pathname)?.value || "home";
+    tabs.find((tab) => tab.path === location.pathname)?.value || 'home';
 
   const items = tabs.map((tab) => (
     <Tabs.Tab value={tab.value} key={tab.value}>
@@ -51,8 +51,8 @@ export const Header = ({protect, noMargin}: HeaderProps) => {
   ));
 
   return (
-    <header  className={cx(styles.header, { [styles.noMargin]: noMargin })}>
-      <Container className={styles.mainSection} size={"1280px"}>
+    <header className={cx(styles.header, { [styles.noMargin]: noMargin })}>
+      <Container className={styles.mainSection} size={'1280px'}>
         <Group justify="space-between">
           <img
             className={styles.logo}
@@ -61,11 +61,11 @@ export const Header = ({protect, noMargin}: HeaderProps) => {
             alt="Logo"
             onClick={() => navigate(ROUTES.HOMEPAGE)}
           />
-          {protect ?
+          {protect ? (
             <Menu
               width={260}
               position="bottom-end"
-              transitionProps={{ transition: "pop-top-right" }}
+              transitionProps={{ transition: 'pop-top-right' }}
               onClose={() => setUserMenuOpened(false)}
               onOpen={() => setUserMenuOpened(true)}
               withinPortal
@@ -90,13 +90,15 @@ export const Header = ({protect, noMargin}: HeaderProps) => {
                 </Menu.Item>
               </Menu.Dropdown>
             </Menu>
-            :
-            <h1 className={styles.verify}>Быстрая проверка цифровых подписей</h1>
-          }
+          ) : (
+            <h1 className={styles.verify}>
+              Быстрая проверка цифровых подписей
+            </h1>
+          )}
         </Group>
       </Container>
-      {protect &&
-        <Container size={"1280px"}>
+      {protect && (
+        <Container size={'1280px'}>
           <Tabs
             value={activeTab}
             variant="outline"
@@ -113,8 +115,7 @@ export const Header = ({protect, noMargin}: HeaderProps) => {
             <Tabs.List>{items}</Tabs.List>
           </Tabs>
         </Container>
-      }
-      
+      )}
     </header>
   );
 };

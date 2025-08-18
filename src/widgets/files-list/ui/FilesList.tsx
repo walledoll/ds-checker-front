@@ -1,41 +1,38 @@
-import { IconX } from "@tabler/icons-react";
-import styles from "./FilesList.module.scss";
-import { useFilesStore } from "@entities/file/model/store";
-import { Flex } from "@mantine/core";
-import clsx from "clsx";
-import { useGetDoc, useUploadDocs } from "@entities/file/model/useDocs";
+import { IconX } from '@tabler/icons-react';
+import styles from './FilesList.module.scss';
+import { useFilesStore } from '@entities/file/model/store';
+import { Flex } from '@mantine/core';
+import clsx from 'clsx';
+import { useGetDoc, useUploadDocs } from '@entities/file/model/useDocs';
 
 interface Props {
   files: File[];
 }
 
-export const FilesList = ({ files}: Props) => {
+export const FilesList = ({ files }: Props) => {
   const removeFile = useFilesStore((state) => state.removeFile);
   const selectFile = useFilesStore((state) => state.selectFile);
-  const selectedFileIndex = useFilesStore((state) => state.selectedFileIndex);  
-  const {mutate: upload, uploadedDocIds} = useUploadDocs();
-
+  const selectedFileIndex = useFilesStore((state) => state.selectedFileIndex);
+  const { mutate: upload, uploadedDocIds } = useUploadDocs();
 
   const handleUploadClick = async () => {
-    try{
+    try {
       await upload(files);
-    }
-    catch(error){
+    } catch (error) {
       console.log(error);
     }
-  }
+  };
 
   console.log(uploadedDocIds[0]);
   const report = useGetDoc(uploadedDocIds[0]);
 
   const handleCheckClick = async () => {
-    try{
+    try {
       await report;
-    }
-    catch(error){
+    } catch (error) {
       console.log(error);
     }
-  }
+  };
 
   return (
     <>
@@ -60,11 +57,13 @@ export const FilesList = ({ files}: Props) => {
           </li>
         ))}
       </ul>
-      <Flex justify={"space-between"} gap={"md"}>
+      <Flex justify={'space-between'} gap={'md'}>
         <button onClick={handleUploadClick} className={styles.checkBtn}>
           ЗАГРУЗИТЬ
         </button>
-        <button onClick={handleCheckClick} className={styles.checkBtn}>ПРОВЕРИТЬ</button>
+        <button onClick={handleCheckClick} className={styles.checkBtn}>
+          ПРОВЕРИТЬ
+        </button>
       </Flex>
     </>
   );

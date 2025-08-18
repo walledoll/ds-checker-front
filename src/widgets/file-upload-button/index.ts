@@ -1,1 +1,1 @@
-export { FileUploadButton } from "./ui/FileUploadButton";
+export { FileUploadButton } from './ui/FileUploadButton';

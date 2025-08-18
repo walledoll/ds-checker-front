@@ -1,27 +1,27 @@
-import { useNavigate } from "react-router";
-import { useRegister } from "@entities/session";
-import { z } from "zod";
-import { schema } from "../model/schema";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
+import { useNavigate } from 'react-router';
+import { useRegister } from '@entities/session';
+import { z } from 'zod';
+import { schema } from '../model/schema';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
 import {
   Button,
   Checkbox,
   InputLabel,
   PasswordInput,
   TextInput,
-} from "@mantine/core";
-import styles from "./RegisterForm.module.scss";
-import { useMediaQuery } from "@mantine/hooks";
-import { ROUTES } from "@app/router";
-import { toast } from "react-toastify";
+} from '@mantine/core';
+import styles from './RegisterForm.module.scss';
+import { useMediaQuery } from '@mantine/hooks';
+import { ROUTES } from '@app/router';
+import { toast } from 'react-toastify';
 
 type form = z.infer<typeof schema>;
 
 export const RegisterForm = () => {
-  const isMobile = useMediaQuery("(max-width: 768px)");
-  const isTiny = useMediaQuery("(max-width: 480px)");
-  const size = isTiny ? "sm" : isMobile ? "md" : "lg";
+  const isMobile = useMediaQuery('(max-width: 768px)');
+  const isTiny = useMediaQuery('(max-width: 480px)');
+  const size = isTiny ? 'sm' : isMobile ? 'md' : 'lg';
 
   const { mutateAsync: registerUser } = useRegister();
   const navigate = useNavigate();
@@ -33,23 +33,23 @@ export const RegisterForm = () => {
     setError,
   } = useForm<form>({
     resolver: zodResolver(schema),
-    mode: "onSubmit",
+    mode: 'onSubmit',
   });
 
   const onSubmit = async (data: form) => {
     try {
       await registerUser({
-        fullName: data.name + " " + data.surname,
+        fullName: data.name + ' ' + data.surname,
         email: data.email,
-        password: data.password
+        password: data.password,
       });
       navigate(ROUTES.LOGIN);
 
-      toast.success("Пользователь успешно создан");
+      toast.success('Пользователь успешно создан');
     } catch (e) {
       console.log(e);
-      setError("root", {
-        message: "Ошибка при создании пользователя",
+      setError('root', {
+        message: 'Ошибка при создании пользователя',
       });
     }
   };
@@ -60,7 +60,7 @@ export const RegisterForm = () => {
         <InputLabel size={size}>Имя</InputLabel>
         <TextInput
           size={size}
-          {...register("name")}
+          {...register('name')}
           error={errors.name?.message}
         />
       </div>
@@ -68,7 +68,7 @@ export const RegisterForm = () => {
         <InputLabel size={size}>Фамилия</InputLabel>
         <TextInput
           size={size}
-          {...register("surname")}
+          {...register('surname')}
           error={errors.surname?.message}
         />
       </div>
@@ -76,7 +76,7 @@ export const RegisterForm = () => {
         <InputLabel size={size}>Почта</InputLabel>
         <TextInput
           size={size}
-          {...register("email")}
+          {...register('email')}
           error={errors.email?.message}
         />
       </div>
@@ -84,7 +84,7 @@ export const RegisterForm = () => {
         <InputLabel size={size}>Пароль</InputLabel>
         <PasswordInput
           size={size}
-          {...register("password")}
+          {...register('password')}
           error={errors.password?.message}
         />
       </div>
@@ -92,15 +92,15 @@ export const RegisterForm = () => {
         <InputLabel size={size}>Повторите пароль</InputLabel>
         <PasswordInput
           size={size}
-          {...register("confirmPassword")}
+          {...register('confirmPassword')}
           error={errors.confirmPassword?.message}
         />
       </div>
       <Checkbox
         style={{
           input: {
-            "&:cheched": {
-              backgroundColor: "var(--color-blue)",
+            '&:cheched': {
+              backgroundColor: 'var(--color-blue)',
             },
           },
         }}
@@ -111,7 +111,7 @@ export const RegisterForm = () => {
             третьим лицам по запросу, предусмотренному законом.
           </small>
         }
-        {...register("confirmAgreement")}
+        {...register('confirmAgreement')}
         error={<small>{errors.confirmAgreement?.message}</small>}
         mt="md"
       />

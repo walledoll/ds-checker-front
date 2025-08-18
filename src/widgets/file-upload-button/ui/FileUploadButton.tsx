@@ -1,6 +1,6 @@
-import { IconUpload } from "@tabler/icons-react";
-import { RefObject } from "react";
-import styles from "./FileUploadButton.module.scss";
+import { IconUpload } from '@tabler/icons-react';
+import { RefObject } from 'react';
+import styles from './FileUploadButton.module.scss';
 
 interface Props {
   openRef: RefObject<(() => void) | null>;
