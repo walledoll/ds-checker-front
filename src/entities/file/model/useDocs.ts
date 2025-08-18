@@ -1,11 +1,21 @@
 import { useMutation, useQuery } from "@tanstack/react-query"
 import { deleteDocBy, getDocBy, getPolicy, updateAccessBy, uploadDocs } from "../api/documents"
+import { useState } from "react";
 
 export const useUploadDocs = () => {
-    return useMutation({
+    const [uploadedDocIds, setUploadedDocIds] = useState<string[]>([]);
+    const mutation =  useMutation({
         mutationFn: uploadDocs,
-        mutationKey: ['docs']
+        mutationKey: ['docs'],
+        onSuccess: (data: { documents: { id: string }[] }) => {
+            const ids = data.documents.map(doc => doc.id);
+            setUploadedDocIds(ids);
+        },
     })
+    return {
+        ...mutation,
+        uploadedDocIds
+    }
 }
 
 export const useUpdateAccess = () => {
@@ -15,7 +25,7 @@ export const useUpdateAccess = () => {
     })
 }
 
-export const useGetDoc = (id: number) => {
+export const useGetDoc = (id: string) => {
     return useQuery({
         queryKey: ['docs', id],
         queryFn: () => getDocBy(id)
