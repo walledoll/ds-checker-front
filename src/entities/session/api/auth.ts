@@ -55,4 +55,3 @@ export const authMe = async () => {
         throw new Error("Error to refresh token");
     return res.json();
 }
-

@@ -18,6 +18,7 @@ export const uploadDocs = async (files: File[]) => {
 };
 
 export const updateAccessBy = async (id: string) => {
+
   const res = await fetch(`${API_URL}/documents/${id}/access`, {
     method: "PATCH",
     headers: { Authorization: `Bearer ${TokenService.get()}` },
