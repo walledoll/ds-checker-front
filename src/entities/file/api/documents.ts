@@ -48,3 +48,4 @@ export const deleteDocBy = async (id: string) => {
   });
   if (!res.ok) throw new Error('Error deleting doc');
 };
+
