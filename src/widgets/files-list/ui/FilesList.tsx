@@ -5,6 +5,7 @@ import { Flex } from '@mantine/core';
 import clsx from 'clsx';
 import { useGetDoc, useUploadDocs } from '@entities/file/model/useDocs';
 
+
 interface Props {
   files: File[];
 }
