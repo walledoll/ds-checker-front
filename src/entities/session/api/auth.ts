@@ -44,11 +44,18 @@ export const register = async (user: User): Promise<{token: string}> => {
         throw new Error("Error to logout");
     }
 }
+*/
 
-export const refresh = async (): Promise<{message: string}> => {
-    const res = await fetch(`${API_URL}/refresh`);
+export const authMe = async (): Promise<{}> => {
+    const res = await fetch(`http://localhost:8080/users/me`,
+        {
+            headers: {
+                "Authorization": `Bearer ${TokenService.get()}`,
+                'Content-Type': 'application/json'
+            }
+        }
+    );
     if(!res.ok)
         throw new Error("Error to refresh token");
     return res.json();
 }
-*/

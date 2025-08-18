@@ -2,18 +2,29 @@ import { IconX } from "@tabler/icons-react";
 import styles from "./FilesList.module.scss";
 import { useFilesStore } from "@entities/file/model/store";
 import { Flex } from "@mantine/core";
-import { RefObject } from "react";
 import clsx from "clsx";
+import { useUploadDocs } from "@entities/file/model/useDocs";
+import { toast } from "react-toastify";
 
 interface Props {
   files: File[];
-  openRef: RefObject<(() => void) | null>;
 }
 
-export const FilesList = ({ files, openRef }: Props) => {
+export const FilesList = ({ files}: Props) => {
   const removeFile = useFilesStore((state) => state.removeFile);
   const selectFile = useFilesStore((state) => state.selectFile);
   const selectedFileIndex = useFilesStore((state) => state.selectedFileIndex);
+  
+  const {mutate: upload, error} = useUploadDocs();
+
+  const handleUploadClick = async () => {
+    try{
+      await upload(files);
+    }
+    catch(error){
+      console.log(error);
+    }
+  }
 
   return (
     <>
@@ -39,7 +50,7 @@ export const FilesList = ({ files, openRef }: Props) => {
         ))}
       </ul>
       <Flex justify={"space-between"} gap={"md"}>
-        <button onClick={() => openRef.current?.()} className={styles.checkBtn}>
+        <button onClick={handleUploadClick} className={styles.checkBtn}>
           ЗАГРУЗИТЬ
         </button>
         <button className={styles.checkBtn}>ПРОВЕРИТЬ</button>

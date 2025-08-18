@@ -6,7 +6,7 @@ import { FileUploadButton } from "@widgets/file-upload-button";
 import { FilesList } from "@widgets/files-list";
 import { useFilesStore } from "@entities/file/model/store";
 import XMLViewer from "react-xml-viewer";
-import { IconTrash } from "@tabler/icons-react";
+import { IconTrash, IconUpload } from "@tabler/icons-react";
 
 export const HomePage = () => {
   const files = useFilesStore((state) => state.files);
@@ -52,7 +52,12 @@ export const HomePage = () => {
           miw={{ base: "100%", md: "400px" }}
           w={{ base: "100%", md: "400px" }}
         >
-          <Title order={3} mb="md" className={styles.title}>
+          <Title order={3} mb="md" className={styles.title} size='lg'>
+            {files.length > 0 &&
+              <Button onClick={() => openRef.current?.()} style={{ backgroundColor: "var(--color-blue)" }}>
+                <IconUpload/>
+              </Button>
+            } 
             Загруженные документы
             {files.length > 0 && (
               <Button
@@ -67,7 +72,7 @@ export const HomePage = () => {
           {files.length === 0 ? (
             <FileUploadButton openRef={openRef} />
           ) : (
-            <FilesList openRef={openRef} files={files} />
+            <FilesList  files={files} />
           )}
         </Card>
       </Flex>
