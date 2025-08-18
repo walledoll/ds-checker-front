@@ -45,6 +45,6 @@ deploy_frontend:
     - export ANSIBLE_HOST_KEY_CHECKING=False
   script:
     - ansible-playbook -i inventory.ini frontend-playbook.yaml
-      --extra-vars "FRONTEND_IMAGE=$DOCKER_IMAGE:latest"
+      --extra-vars "CLIENT_IMAGE=$DOCKER_IMAGE:latest"
   only:
     - main
