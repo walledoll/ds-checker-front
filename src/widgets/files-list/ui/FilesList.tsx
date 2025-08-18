@@ -5,6 +5,7 @@ import { Flex } from '@mantine/core';
 import clsx from 'clsx';
 import { useGetDoc, useUploadDocs } from '@entities/file/model/useDocs';
 
+
 interface Props {
   files: File[];
 }
@@ -14,6 +15,7 @@ export const FilesList = ({ files }: Props) => {
   const selectFile = useFilesStore((state) => state.selectFile);
   const selectedFileIndex = useFilesStore((state) => state.selectedFileIndex);
   const { mutate: upload, uploadedDocIds } = useUploadDocs();
+
 
   const handleUploadClick = async () => {
     try {
