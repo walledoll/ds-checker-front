@@ -5,7 +5,6 @@ import { Flex } from '@mantine/core';
 import clsx from 'clsx';
 import { useGetDoc, useUploadDocs } from '@entities/file/model/useDocs';
 
-
 interface Props {
   files: File[];
 }
@@ -16,24 +15,28 @@ export const FilesList = ({ files }: Props) => {
   const selectedFileIndex = useFilesStore((state) => state.selectedFileIndex);
   const { mutate: upload, uploadedDocIds } = useUploadDocs();
 
+
   const handleUploadClick = async () => {
     try {
       await upload(files);
-    } catch (error) {
+    }
+    catch(error){
       console.log(error);
     }
-  };
+  }
 
   console.log(uploadedDocIds[0]);
   const report = useGetDoc(uploadedDocIds[0]);
 
   const handleCheckClick = async () => {
-    try {
+    try{
       await report;
-    } catch (error) {
+    }
+    catch(error){
       console.log(error);
     }
   };
+
 
   return (
     <>
@@ -62,9 +65,13 @@ export const FilesList = ({ files }: Props) => {
         <button onClick={handleUploadClick} className={styles.checkBtn}>
           ЗАГРУЗИТЬ
         </button>
+<<<<<<< HEAD
         <button onClick={handleCheckClick} className={styles.checkBtn}>
           ПРОВЕРИТЬ
         </button>
+=======
+        <button onClick={handleCheckClick} className={styles.checkBtn}>ПРОВЕРИТЬ</button>
+>>>>>>> bf67ffb (feat: add job api integration)
       </Flex>
     </>
   );

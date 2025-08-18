@@ -24,6 +24,7 @@ export const useUploadDocs = () => {
   };
 };
 
+
 export const useUpdateAccess = () => {
   return useMutation({
     mutationFn: updateAccessBy,
