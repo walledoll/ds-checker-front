@@ -1,12 +1,12 @@
-import { DropzoneXML } from "@widgets/dropzone-xml";
-import styles from "./HomePage.module.scss";
-import { useRef } from "react";
-import { Box, Button, Card, Flex, Text, Title } from "@mantine/core";
-import { FileUploadButton } from "@widgets/file-upload-button";
-import { FilesList } from "@widgets/files-list";
-import { useFilesStore } from "@entities/file/model/store";
-import XMLViewer from "react-xml-viewer";
-import { IconTrash, IconUpload } from "@tabler/icons-react";
+import { DropzoneXML } from '@widgets/dropzone-xml';
+import styles from './HomePage.module.scss';
+import { useRef } from 'react';
+import { Box, Button, Card, Flex, Text, Title } from '@mantine/core';
+import { FileUploadButton } from '@widgets/file-upload-button';
+import { FilesList } from '@widgets/files-list';
+import { useFilesStore } from '@entities/file/model/store';
+import XMLViewer from 'react-xml-viewer';
+import { IconTrash, IconUpload } from '@tabler/icons-react';
 
 export const HomePage = () => {
   const files = useFilesStore((state) => state.files);
@@ -21,15 +21,15 @@ export const HomePage = () => {
       <DropzoneXML onFilesUpload={addFiles} openRef={openRef} />
 
       <Flex
-        direction={{ base: "column-reverse", md: "row" }}
+        direction={{ base: 'column-reverse', md: 'row' }}
         justify="space-between"
         align="flex-start"
         gap={20}
       >
         <Card withBorder shadow="sm" radius="md" p={0} w="100%">
-          <Box p="md" style={{ backgroundColor: "var(--color-gray-light)" }}>
+          <Box p="md" style={{ backgroundColor: 'var(--color-gray-light)' }}>
             <Text fw={500} size="sm">
-              Предпросмотр{" "}
+              Предпросмотр{' '}
               {selectedFileIndex !== null &&
                 `(${files[selectedFileIndex]?.name})`}
             </Text>
@@ -49,19 +49,22 @@ export const HomePage = () => {
           withBorder
           shadow="sm"
           radius="md"
-          miw={{ base: "100%", md: "400px" }}
-          w={{ base: "100%", md: "400px" }}
+          miw={{ base: '100%', md: '400px' }}
+          w={{ base: '100%', md: '400px' }}
         >
-          <Title order={3} mb="md" className={styles.title} size='lg'>
-            {files.length > 0 &&
-              <Button onClick={() => openRef.current?.()} style={{ backgroundColor: "var(--color-blue)" }}>
-                <IconUpload/>
+          <Title order={3} mb="md" className={styles.title} size="lg">
+            {files.length > 0 && (
+              <Button
+                onClick={() => openRef.current?.()}
+                style={{ backgroundColor: 'var(--color-blue)' }}
+              >
+                <IconUpload />
               </Button>
-            } 
+            )}
             Загруженные документы
             {files.length > 0 && (
               <Button
-                style={{ backgroundColor: "var(--color-blue)" }}
+                style={{ backgroundColor: 'var(--color-blue)' }}
                 onClick={clearFiles}
               >
                 <IconTrash />
@@ -72,7 +75,7 @@ export const HomePage = () => {
           {files.length === 0 ? (
             <FileUploadButton openRef={openRef} />
           ) : (
-            <FilesList  files={files} />
+            <FilesList files={files} />
           )}
         </Card>
       </Flex>

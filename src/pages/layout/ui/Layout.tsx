@@ -1,14 +1,14 @@
-import { Outlet } from "react-router";
-import { AppShell, Loader } from "@mantine/core";
-import { Header } from "@widgets/header";
-import styles from "./Layout.module.scss";
-import { Suspense } from "react";
+import { Outlet } from 'react-router';
+import { AppShell, Loader } from '@mantine/core';
+import { Header } from '@widgets/header';
+import styles from './Layout.module.scss';
+import { Suspense } from 'react';
 
 export const Layout = () => {
   return (
     <AppShell header={{ height: 97 }}>
       <AppShell.Header>
-        <Header protect/>
+        <Header protect />
       </AppShell.Header>
 
       <AppShell.Main>
