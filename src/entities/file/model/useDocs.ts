@@ -33,11 +33,13 @@ export const useUpdateAccess = () => {
 };
 
 export const useGetDoc = (id: string) => {
-  return useQuery({
-    queryKey: ['docs', id],
-    queryFn: () => getDocBy(id),
-  });
-};
+    return useQuery({
+        queryKey: ['docs', id],
+        queryFn: () => getDocBy(id),
+        enabled: !!id,
+    })
+}
+
 
 export const useGetPolicy = () => {
   return useQuery({
