@@ -17,7 +17,7 @@ export const uploadDocs = async (files: File[]) => {
   return res.json();
 };
 
-export const updateAccessBy = async (id: number) => {
+export const updateAccessBy = async (id: string) => {
   const res = await fetch(`${API_URL}/documents/${id}/access`, {
     method: "PATCH",
     headers: { Authorization: `Bearer ${TokenService.get()}` },
@@ -25,7 +25,7 @@ export const updateAccessBy = async (id: number) => {
   if (!res.ok) throw new Error("Error to update access time");
 };
 
-export const getDocBy = async (id: number) => {
+export const getDocBy = async (id: string) => {
   const res = await fetch(`${API_URL}/documents/${id}/report`, {
     headers: { Authorization: `Bearer ${TokenService.get()}` },
   });
@@ -41,7 +41,7 @@ export const getPolicy = async () => {
   return res.json();
 };
 
-export const deleteDocBy = async (id: number) => {
+export const deleteDocBy = async (id: string) => {
   const res = await fetch(`${API_URL}/documents/${id}`, {
     method: "DELETE",
     headers: { Authorization: `Bearer ${TokenService.get()}` },
