@@ -16,7 +16,6 @@ export const FilesList = ({ files }: Props) => {
   const selectedFileIndex = useFilesStore((state) => state.selectedFileIndex);
   const { mutate: upload, uploadedDocIds } = useUploadDocs();
 
-
   const handleUploadClick = async () => {
     try {
       await upload(files);
