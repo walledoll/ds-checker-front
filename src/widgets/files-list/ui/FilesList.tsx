@@ -13,8 +13,8 @@ export const FilesList = ({ files}: Props) => {
   const removeFile = useFilesStore((state) => state.removeFile);
   const selectFile = useFilesStore((state) => state.selectFile);
   const selectedFileIndex = useFilesStore((state) => state.selectedFileIndex);
-  
   const {mutate: upload} = useUploadDocs();
+
 
   const handleUploadClick = async () => {
     try{
