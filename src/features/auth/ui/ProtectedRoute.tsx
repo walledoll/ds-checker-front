@@ -5,6 +5,7 @@ import { useAuthMe } from '@entities/session/model/useAuth';
 import { Loader } from '@mantine/core';
 import styles from './ProtectedRoute.module.scss';
 
+
 export const ProtectedRoute = () => {
   const location = useLocation();
   const isAuthenticated = TokenService.get();
@@ -13,6 +14,7 @@ export const ProtectedRoute = () => {
   if (!isAuthenticated) {
     return <Navigate to={ROUTES.LOGIN} state={{ from: location }} replace />;
   }
+
 
   if (isLoading) {
     return (
@@ -28,4 +30,5 @@ export const ProtectedRoute = () => {
 
   return <Outlet />;
 };
+
 

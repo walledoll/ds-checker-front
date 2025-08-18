@@ -1,5 +1,6 @@
 import { TokenService } from '@entities/session/libs/token';
 
+
 const API_URL = import.meta.env.VITE_API_URL;
 
 export const uploadDocs = async (files: File[]) => {

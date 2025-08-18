@@ -1,20 +1,9 @@
-<<<<<<< HEAD
 import { IconX } from '@tabler/icons-react';
 import styles from './FilesList.module.scss';
 import { useFilesStore } from '@entities/file/model/store';
 import { Flex } from '@mantine/core';
 import clsx from 'clsx';
 import { useGetDoc, useUploadDocs } from '@entities/file/model/useDocs';
-
-=======
-import { IconX } from "@tabler/icons-react";
-import styles from "./FilesList.module.scss";
-import { useFilesStore } from "@entities/file/model/store";
-import { Flex } from "@mantine/core";
-import clsx from "clsx";
-import { useUploadDocs } from "@entities/file/model/useDocs";
-import { toast } from "react-toastify";
->>>>>>> 9f30967 (feat: add minimal document api integration)
 
 interface Props {
   files: File[];

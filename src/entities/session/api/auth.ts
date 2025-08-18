@@ -7,6 +7,7 @@ export const login = async (
   const res = await fetch(`${import.meta.env.VITE_API_URL}/auth/login`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
+
     body: JSON.stringify(user),
   });
   if (!res.ok) {
@@ -21,6 +22,7 @@ export const register = async (user: User): Promise<{ token: string }> => {
   const res = await fetch(`${import.meta.env.VITE_API_URL}/auth/registration`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
+
     body: JSON.stringify(user),
   });
   if (!res.ok) throw new Error(`Error to register ${user.fullName}`);
@@ -55,4 +57,5 @@ export const authMe = async () => {
   if (!res.ok) throw new Error('Error to refresh token');
   return res.json();
 };
+
 
