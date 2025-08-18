@@ -1,1 +1,1 @@
-export { DropzoneXML } from "./ui/DropzoneXML";
+export { DropzoneXML } from './ui/DropzoneXML';

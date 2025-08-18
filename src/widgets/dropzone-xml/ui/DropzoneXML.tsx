@@ -1,8 +1,8 @@
-import { Group, Text } from "@mantine/core";
-import { Dropzone, FileRejection } from "@mantine/dropzone";
-import { IconFile, IconUpload, IconX } from "@tabler/icons-react";
-import { RefObject } from "react";
-import { toast } from "react-toastify";
+import { Group, Text } from '@mantine/core';
+import { Dropzone, FileRejection } from '@mantine/dropzone';
+import { IconFile, IconUpload, IconX } from '@tabler/icons-react';
+import { RefObject } from 'react';
+import { toast } from 'react-toastify';
 
 interface Props {
   onFilesUpload: (files: File[]) => void;
@@ -20,7 +20,7 @@ export const DropzoneXML = (props: Props) => {
         </div>,
         {
           autoClose: 2000,
-        }
+        },
       );
     });
   };
@@ -30,7 +30,7 @@ export const DropzoneXML = (props: Props) => {
       toast.error(
         <div>
           <strong>"{obj.file.name}"</strong> не удалось загрузить
-        </div>
+        </div>,
       );
     });
   };
@@ -41,14 +41,14 @@ export const DropzoneXML = (props: Props) => {
       onDrop={handleDrop}
       onReject={handleReject}
       maxSize={20 * 1024 ** 2}
-      accept={["text/xml"]}
+      accept={['text/xml']}
       radius="md"
     >
       <Group
         justify="center"
         gap="xl"
         mih={280}
-        style={{ pointerEvents: "none" }}
+        style={{ pointerEvents: 'none' }}
       >
         <Dropzone.Accept>
           <IconUpload

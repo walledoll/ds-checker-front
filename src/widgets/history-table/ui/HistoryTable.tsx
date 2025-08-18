@@ -1,16 +1,16 @@
-import { HistoryFile } from "@entities/file";
-import { Badge, Table } from "@mantine/core";
-import styles from "./HistoryTable.module.scss";
+import { HistoryFile } from '@entities/file';
+import { Badge, Table } from '@mantine/core';
+import styles from './HistoryTable.module.scss';
 
 interface Props {
   filteredFiles: HistoryFile[];
 }
 
-const statusColors: Record<HistoryFile["status"], string> = {
-  "Изменения не вносились": "gray",
-  "Изменения внесены": "green",
-  "Некорректный файл": "red",
-  "В обработке": "blue",
+const statusColors: Record<HistoryFile['status'], string> = {
+  'Изменения не вносились': 'gray',
+  'Изменения внесены': 'green',
+  'Некорректный файл': 'red',
+  'В обработке': 'blue',
 };
 
 export const HistoryTable = (props: Props) => {
@@ -39,12 +39,12 @@ export const HistoryTable = (props: Props) => {
               </Badge>
             </Table.Td>
             <Table.Td>
-              {file.uploadTime.toLocaleString("ru-RU", {
-                day: "2-digit",
-                month: "2-digit",
-                year: "numeric",
-                hour: "2-digit",
-                minute: "2-digit",
+              {file.uploadTime.toLocaleString('ru-RU', {
+                day: '2-digit',
+                month: '2-digit',
+                year: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit',
               })}
             </Table.Td>
           </Table.Tr>
