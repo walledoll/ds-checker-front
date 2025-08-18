@@ -13,8 +13,6 @@ export const ProtectedRoute = () => {
     return <Navigate to={ROUTES.LOGIN} state={{ from: location }} replace />;
   }
 
-
-
   if (isLoading) {
     return (
       <div className={styles.loader}>

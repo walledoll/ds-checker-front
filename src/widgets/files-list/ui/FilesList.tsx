@@ -3,7 +3,7 @@ import styles from "./FilesList.module.scss";
 import { useFilesStore } from "@entities/file/model/store";
 import { Flex } from "@mantine/core";
 import clsx from "clsx";
-import { useUploadDocs } from "@entities/file/model/useDocs";
+import { useGetDoc, useUploadDocs } from "@entities/file/model/useDocs";
 
 interface Props {
   files: File[];
@@ -12,13 +12,25 @@ interface Props {
 export const FilesList = ({ files}: Props) => {
   const removeFile = useFilesStore((state) => state.removeFile);
   const selectFile = useFilesStore((state) => state.selectFile);
-  const selectedFileIndex = useFilesStore((state) => state.selectedFileIndex);
-  const {mutate: upload} = useUploadDocs();
-
+  const selectedFileIndex = useFilesStore((state) => state.selectedFileIndex);  
+  const {mutate: upload, uploadedDocIds} = useUploadDocs();
 
   const handleUploadClick = async () => {
     try{
       await upload(files);
+      
+    }
+    catch(error){
+      console.log(error);
+    }
+  }
+
+  console.log(uploadedDocIds[0]);
+  const report = useGetDoc(uploadedDocIds[0]);
+
+  const handleCheckClick = async () => {
+    try{
+      await report;
     }
     catch(error){
       console.log(error);
@@ -52,7 +64,7 @@ export const FilesList = ({ files}: Props) => {
         <button onClick={handleUploadClick} className={styles.checkBtn}>
           ЗАГРУЗИТЬ
         </button>
-        <button className={styles.checkBtn}>ПРОВЕРИТЬ</button>
+        <button onClick={handleCheckClick} className={styles.checkBtn}>ПРОВЕРИТЬ</button>
       </Flex>
     </>
   );

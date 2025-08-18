@@ -41,8 +41,9 @@ export const register = async (user: User): Promise<{ token: string }> => {
 }
 */
 
-export const authMe = async (): Promise<{}> => {
+export const authMe = async () => {
   const res = await fetch(`${import.meta.env.VITE_API_URL}/users/me`, 
+
         {
             headers: {
                 "Authorization": `Bearer ${TokenService.get()}`,
