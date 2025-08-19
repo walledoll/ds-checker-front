@@ -14,7 +14,7 @@ type TimeSortOrder = (typeof SortOrder)[keyof typeof SortOrder];
 
 const HistoryPage = () => {
   const [searchQuery, setSearchQuery] = useState('');
-  // const [statusFilter, setStatusFilter] = useState<string | null>(null);
+  const [statusFilter, setStatusFilter] = useState<string | null>(null);
   const [timeSort, setTimeSort] = useState<TimeSortOrder>(SortOrder.NEWEST);
   const [activePage, setPage] = useState(1);
   const [pageSize, setPageSize] = useState<string | null>('10');
@@ -22,7 +22,8 @@ const HistoryPage = () => {
     page: activePage - 1,
     limit: Number(pageSize) || 10,
     search: searchQuery,
-    sort: timeSort,
+    sortByDate: timeSort,
+    filterByStatus: statusFilter || undefined,
   });
 
   return (
@@ -35,7 +36,7 @@ const HistoryPage = () => {
           onChange={(e) => setSearchQuery(e.currentTarget.value)}
         />
 
-        {/* <Select
+        <Select
           placeholder="Статус"
           data={[
             {
@@ -44,12 +45,12 @@ const HistoryPage = () => {
             },
             { value: 'Изменения внесены', label: 'Изменения внесены' },
             { value: 'Некорректный файл', label: 'Некорректный файл' },
-            { value: 'В обработке', label: 'В обработке' },
+            { value: 'pending', label: 'В обработке' },
           ]}
           value={statusFilter}
           onChange={setStatusFilter}
           clearable
-        /> */}
+        />
 
         <Select
           placeholder="Сортировка по времени"
@@ -70,25 +71,27 @@ const HistoryPage = () => {
         <>
           <HistoryTable historyFiles={data.items} />
 
-          <div className={styles.pagination}>
-            <Pagination
-              value={activePage}
-              onChange={setPage}
-              total={Math.ceil(data.total / (Number(pageSize) || 10))}
-            />
+          {data.total > 0 && (
+            <div className={styles.pagination}>
+              <Pagination
+                value={activePage}
+                onChange={setPage}
+                total={Math.ceil(data.total / (Number(pageSize) || 10))}
+              />
 
-            <Select
-              value={pageSize}
-              onChange={setPageSize}
-              placeholder="Количество элементов на странице"
-              w={70}
-              data={[
-                { value: '10', label: '10' },
-                { value: '15', label: '15' },
-                { value: '20', label: '20' },
-              ]}
-            />
-          </div>
+              <Select
+                value={pageSize}
+                onChange={setPageSize}
+                placeholder="Количество элементов на странице"
+                w={70}
+                data={[
+                  { value: '10', label: '10' },
+                  { value: '15', label: '15' },
+                  { value: '20', label: '20' },
+                ]}
+              />
+            </div>
+          )}
         </>
       )}
     </div>
