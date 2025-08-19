@@ -52,12 +52,14 @@ export const deleteDocBy = async (id: string) => {
 export const getDocs = async ({
   page,
   limit,
-  sort,
+  sortByDate,
+  filterByStatus,
   search,
 }: {
   page: number;
   limit: number;
-  sort?: string;
+  sortByDate?: string;
+  filterByStatus?: string;
   search?: string;
 }) => {
   const params = new URLSearchParams({
@@ -65,7 +67,8 @@ export const getDocs = async ({
     limit: limit.toString(),
   });
 
-  if (sort) params.append('sort', sort);
+  if (sortByDate) params.append('sortByDate', sortByDate);
+  if (filterByStatus) params.append('filterByStatus', filterByStatus);
   if (search) params.append('search', search);
 
   const res = await fetch(`${API_URL}/documents?${params.toString()}`, {
