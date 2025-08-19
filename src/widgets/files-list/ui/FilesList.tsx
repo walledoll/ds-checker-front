@@ -11,7 +11,7 @@ interface Props {
   files: File[];
 }
 
-export const FilesList = ({ files }: Props) => {
+export const FilesList = ({ files}: Props) => {
   const removeFile = useFilesStore((state) => state.removeFile);
   const selectFile = useFilesStore((state) => state.selectFile);
   const selectedFileIndex = useFilesStore((state) => state.selectedFileIndex);
@@ -45,7 +45,7 @@ export const FilesList = ({ files }: Props) => {
 
   const { data } = useGetDoc(
     uploadedDocIds[0],
-    jobQuery.data?.status, // только если status == completed/failed
+    jobQuery.data?.status, 
   );
 
   console.log('uploadedDocIds:', uploadedDocIds);
@@ -65,13 +65,38 @@ export const FilesList = ({ files }: Props) => {
           >
             <span className={styles.name}>{file.name}</span>
             {data && data.document_id === uploadedDocIds[index] ? (
-              <div>
-                <div>{JSON.stringify(data.status)}</div>
-                <div>{JSON.stringify(data?.cryptopro_response, null, 2)}</div>
+  <div className={styles.result}>
+    <p><strong>Статус задачи:</strong> {data.status}</p>
+
+    {(() => {
+      let results = null;
+      try {
+        results = typeof data.cryptopro_response?.file === 'string'
+          ? JSON.parse(data.cryptopro_response.file)
+          : data.cryptopro_response?.file;
+      } catch (e) {
+        console.error('Parse error:', e);
+        return <p>❌ Ошибка парсинга отчёта</p>;
+      }
+
+      return results?.Results?.length ? (
+        results.Results.map((res: any, idx: number) => (
+          <div key={idx} className={styles.signatureBlock}>
+            <p><strong>Файл:</strong> {res.SignedDocumentName}</p>
+            <p><strong>Тип:</strong> {res.SignatureType}</p>
+            {res.VerificationResults?.map((vr: any, vidx: number) => (
+              <div key={vidx} className={vr.Result ? styles.success : styles.error}>
+                {vr.Result ? '✅' : '❌'} {vr.Message}
               </div>
-            ) : (
-              <div></div>
-            )}
+            ))}
+          </div>
+        ))
+      ) : (
+        <p>Нет данных о результатах проверки</p>
+      );
+    })()}
+  </div>
+) : null}
             <button
               className={styles.deleteBtn}
               onClick={() => removeFile(index)}

@@ -20,12 +20,8 @@ import { ChangePasswordForm } from '@widgets/change-password-form';
 interface HeaderProps {
   protect?: boolean;
   noMargin?: boolean;
+  fullname: string
 }
-
-const user = {
-  name: 'Jane Spoonfighter',
-  email: 'janspoon@fighter.dev',
-};
 
 const tabs = [
   {
@@ -40,7 +36,7 @@ const tabs = [
   },
 ];
 
-export const Header = ({ protect, noMargin }: HeaderProps) => {
+export const Header = ({ protect, noMargin, fullname }: HeaderProps) => {
   const [userMenuOpened, setUserMenuOpened] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
@@ -102,7 +98,7 @@ export const Header = ({ protect, noMargin }: HeaderProps) => {
                 >
                   <Group gap={7}>
                     <Text fw={500} size="sm" lh={1} mr={3} p={10}>
-                      {user.name}
+                      {fullname}
                     </Text>
                     <IconChevronDown size={12} stroke={1.5} />
                   </Group>
