@@ -4,6 +4,8 @@ import { useFilesStore } from '@entities/file/model/store';
 import { Flex } from '@mantine/core';
 import clsx from 'clsx';
 import { useGetDoc, useUploadDocs } from '@entities/file/model/useDocs';
+import { useGetJob, useStartJob } from '@entities/jobs/model/useJobs';
+import { useState } from 'react';
 
 interface Props {
   files: File[];
@@ -13,27 +15,42 @@ export const FilesList = ({ files }: Props) => {
   const removeFile = useFilesStore((state) => state.removeFile);
   const selectFile = useFilesStore((state) => state.selectFile);
   const selectedFileIndex = useFilesStore((state) => state.selectedFileIndex);
+
   const { mutate: upload, uploadedDocIds } = useUploadDocs();
+  const { mutate: startJob } = useStartJob();
+
+  const [jobId, setJobId] = useState<string | null>(null);
 
   const handleUploadClick = async () => {
     try {
       await upload(files);
     } catch (error) {
-      console.log(error);
+      console.error('Ошибка загрузки:', error);
     }
   };
 
-  console.log(uploadedDocIds[0]);
-  const report = useGetDoc(uploadedDocIds[0]);
-
-  const handleCheckClick = async () => {
-    try {
-      await report;
-    } catch (error) {
-      console.log(error);
-    }
+  const handleStartJobClick = async () => {
+    if (!uploadedDocIds.length) return;
+    await startJob(uploadedDocIds, {
+      onSuccess: (data) => {
+        setJobId(data.job_id);
+      },
+      onError: (error) => {
+        console.error('Ошибка запуска задачи:', error);
+      },
+    });
   };
 
+  const jobQuery = useGetJob(jobId); // опрос статуса задачи
+
+  const { data } = useGetDoc(
+    uploadedDocIds[0],
+    jobQuery.data?.status, // только если status == completed/failed
+  );
+
+  console.log('uploadedDocIds:', uploadedDocIds);
+  console.log('jobId:', jobId);
+  console.log('jobQuery:', jobQuery);
   return (
     <>
       <ul className={styles.list}>
@@ -42,11 +59,19 @@ export const FilesList = ({ files }: Props) => {
             className={clsx(styles.item, {
               [styles.selected]: selectedFileIndex === index,
             })}
-            key={index + file.name}
+            key={uploadedDocIds[index] ? uploadedDocIds[index] : index}
             onClick={() => selectFile(index)}
             title={file.name}
           >
             <span className={styles.name}>{file.name}</span>
+            {data && data.document_id === uploadedDocIds[index] ? (
+              <div>
+                <div>{JSON.stringify(data.status)}</div>
+                <div>{JSON.stringify(data?.cryptopro_response, null, 2)}</div>
+              </div>
+            ) : (
+              <div></div>
+            )}
             <button
               className={styles.deleteBtn}
               onClick={() => removeFile(index)}
@@ -59,12 +84,24 @@ export const FilesList = ({ files }: Props) => {
       </ul>
       <Flex justify={'space-between'} gap={'md'}>
         <button onClick={handleUploadClick} className={styles.checkBtn}>
-          ЗАГРУЗИТЬ
+          ЗАГРУЗИТЬ ФАЙЛ
         </button>
-        <button onClick={handleCheckClick} className={styles.checkBtn}>
-          ПРОВЕРИТЬ
+
+        <button
+          onClick={handleStartJobClick}
+          disabled={!uploadedDocIds.length}
+          className={styles.checkBtn}
+        >
+          ЗАПУСТИТЬ ЗАДАЧУ
         </button>
       </Flex>
+
+      {/* Статус */}
+      {jobId && (
+        <div>
+          <p>Статус задачи: {jobQuery.data?.status || 'ожидание...'}</p>
+        </div>
+      )}
     </>
   );
 };
