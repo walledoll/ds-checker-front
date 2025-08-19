@@ -1,10 +1,17 @@
 import { useMutation, useQuery } from '@tanstack/react-query';
-import { authMe, login, register } from '../api/auth';
+import { authMe, login, logout, register } from '../api/auth';
 
 export const useLogin = () => {
   return useMutation({
     mutationFn: login,
     mutationKey: ['login'],
+  });
+};
+
+export const useLogout = () => {
+  return useMutation({
+    mutationFn: logout,
+    mutationKey: ['logout'],
   });
 };
 
