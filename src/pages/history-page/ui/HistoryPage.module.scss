@@ -3,3 +3,16 @@
   gap: 16px;
   margin-bottom: 24px;
 }
+
+.loader {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: calc(100dvh - var(--app-shell-header-height));
+}
+
+.pagination {
+  display: flex;
+  justify-content: space-between;
+  margin: 24px 0;
+}
