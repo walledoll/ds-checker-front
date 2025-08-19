@@ -3,17 +3,21 @@ import { Badge, Table } from '@mantine/core';
 import styles from './HistoryTable.module.scss';
 
 interface Props {
-  filteredFiles: HistoryFile[];
+  historyFiles: HistoryFile[];
 }
 
 const statusColors: Record<HistoryFile['status'], string> = {
-  'Изменения не вносились': 'gray',
+  'Изменения не вносились': 'green',
   'Изменения внесены': 'green',
   'Некорректный файл': 'red',
   'В обработке': 'blue',
 };
 
 export const HistoryTable = (props: Props) => {
+  if (props.historyFiles.length === 0) {
+    return <div>Нет загруженных файлов</div>;
+  }
+
   return (
     <Table
       className={styles.table}
@@ -30,16 +34,16 @@ export const HistoryTable = (props: Props) => {
         </Table.Tr>
       </Table.Thead>
       <Table.Tbody>
-        {props.filteredFiles.map((file) => (
+        {props.historyFiles.map((file) => (
           <Table.Tr key={file.id}>
-            <Table.Td>{file.fileName}</Table.Td>
+            <Table.Td>{file.originalName}</Table.Td>
             <Table.Td>
               <Badge variant="light" color={statusColors[file.status]}>
                 {file.status}
               </Badge>
             </Table.Td>
             <Table.Td>
-              {file.uploadTime.toLocaleString('ru-RU', {
+              {new Date(file.uploadedAt).toLocaleString('ru-RU', {
                 day: '2-digit',
                 month: '2-digit',
                 year: 'numeric',

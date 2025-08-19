@@ -1,78 +1,29 @@
-import { HistoryFile } from '@entities/file';
-import { Select, TextInput } from '@mantine/core';
+import { Loader, Pagination, Select, TextInput } from '@mantine/core';
 import { IconSearch } from '@tabler/icons-react';
 import { HistoryTable } from '@widgets/history-table';
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import styles from './HistoryPage.module.scss';
-
-const mockData: HistoryFile[] = [
-  {
-    id: '1',
-    fileName: 'Отчет_2023.xml',
-    status: 'Изменения внесены',
-    uploadTime: new Date('2023-08-10T14:30:00'),
-  },
-  {
-    id: '2',
-    fileName: 'Финансы_Q2.xml',
-    status: 'Изменения не вносились',
-    uploadTime: new Date('2023-08-12T09:15:00'),
-  },
-  {
-    id: '3',
-    fileName: 'Презентация.pptx',
-    status: 'Некорректный файл',
-    uploadTime: new Date('2023-08-11T11:20:00'),
-  },
-  {
-    id: '4',
-    fileName: 'Документация.xml',
-    status: 'В обработке',
-    uploadTime: new Date('2023-08-13T16:45:00'),
-  },
-  {
-    id: '5',
-    fileName: 'Итоги_года.xml',
-    status: 'Изменения внесены',
-    uploadTime: new Date('2023-08-09T13:00:00'),
-  },
-];
+import { useGetDocs } from '@entities/file/model/useDocs';
 
 const SortOrder = {
-  NEWEST: 'newest',
-  OLDEST: 'oldest',
+  NEWEST: 'date_desc',
+  OLDEST: 'date_asc',
 } as const;
 
 type TimeSortOrder = (typeof SortOrder)[keyof typeof SortOrder];
 
 const HistoryPage = () => {
   const [searchQuery, setSearchQuery] = useState('');
-  const [statusFilter, setStatusFilter] = useState<string | null>(null);
+  // const [statusFilter, setStatusFilter] = useState<string | null>(null);
   const [timeSort, setTimeSort] = useState<TimeSortOrder>(SortOrder.NEWEST);
-
-  const filteredFiles = useMemo(() => {
-    let result = [...mockData];
-
-    if (searchQuery) {
-      result = result.filter((file) =>
-        file.fileName.toLowerCase().includes(searchQuery.toLowerCase()),
-      );
-    }
-
-    if (statusFilter) {
-      result = result.filter((file) => file.status === statusFilter);
-    }
-
-    result.sort((a, b) => {
-      if (timeSort === SortOrder.NEWEST) {
-        return b.uploadTime.getTime() - a.uploadTime.getTime();
-      } else {
-        return a.uploadTime.getTime() - b.uploadTime.getTime();
-      }
-    });
-
-    return result;
-  }, [searchQuery, statusFilter, timeSort]);
+  const [activePage, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState<string | null>('10');
+  const { data, isLoading } = useGetDocs({
+    page: activePage - 1,
+    limit: Number(pageSize) || 10,
+    search: searchQuery,
+    sort: timeSort,
+  });
 
   return (
     <div>
@@ -84,7 +35,7 @@ const HistoryPage = () => {
           onChange={(e) => setSearchQuery(e.currentTarget.value)}
         />
 
-        <Select
+        {/* <Select
           placeholder="Статус"
           data={[
             {
@@ -98,7 +49,7 @@ const HistoryPage = () => {
           value={statusFilter}
           onChange={setStatusFilter}
           clearable
-        />
+        /> */}
 
         <Select
           placeholder="Сортировка по времени"
@@ -111,7 +62,35 @@ const HistoryPage = () => {
         />
       </div>
 
-      <HistoryTable filteredFiles={filteredFiles} />
+      {isLoading ? (
+        <div className={styles.loader}>
+          <Loader color="blue" type="bars" />
+        </div>
+      ) : (
+        <>
+          <HistoryTable historyFiles={data.items} />
+
+          <div className={styles.pagination}>
+            <Pagination
+              value={activePage}
+              onChange={setPage}
+              total={Math.ceil(data.total / (Number(pageSize) || 10))}
+            />
+
+            <Select
+              value={pageSize}
+              onChange={setPageSize}
+              placeholder="Количество элементов на странице"
+              w={70}
+              data={[
+                { value: '10', label: '10' },
+                { value: '15', label: '15' },
+                { value: '20', label: '20' },
+              ]}
+            />
+          </div>
+        </>
+      )}
     </div>
   );
 };
