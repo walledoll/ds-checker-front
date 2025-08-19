@@ -8,9 +8,10 @@ export const useStartJob = () => {
   });
 };
 
-export const useGetJob = (id: string) => {
+export const useGetJob = (id: string | null | undefined) => {
   return useQuery({
     queryKey: ['jobs', id],
     queryFn: () => getJobBy(id),
+    enabled: !!id,
   });
 };

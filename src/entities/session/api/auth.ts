@@ -31,6 +31,18 @@ export const register = async (user: User): Promise<{ token: string }> => {
   return data;
 };
 
+/*export const logout = async (): Promise<void> => {
+    const res = await fetch(`${API_URL}/logout`,
+        {
+            method: "POST",
+        }
+    );
+    if(!res.ok){
+        throw new Error("Error to logout");
+    }
+}
+*/
+
 export const logout = async (): Promise<void> => {
   const res = await fetch(`${API_URL}/auth/logout`, {
     method: 'POST',
@@ -47,7 +59,6 @@ export const logout = async (): Promise<void> => {
 export const authMe = async () => {
   const res = await fetch(
     `${API_URL}/users/me`,
-
     {
       headers: {
         'Authorization': `Bearer ${TokenService.get()}`,
