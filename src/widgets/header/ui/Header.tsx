@@ -12,6 +12,7 @@ import cx from 'clsx';
 import { IconChevronDown, IconLogout } from '@tabler/icons-react';
 import { useLocation, useNavigate } from 'react-router';
 import { ROUTES } from '@app/router';
+import { useLogout } from '@entities/session/model/useAuth';
 
 interface HeaderProps {
   protect?: boolean;
@@ -40,6 +41,7 @@ export const Header = ({ protect, noMargin }: HeaderProps) => {
   const [userMenuOpened, setUserMenuOpened] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
+  const { mutate: logout } = useLogout();
 
   const activeTab =
     tabs.find((tab) => tab.path === location.pathname)?.value || 'home';
@@ -49,6 +51,11 @@ export const Header = ({ protect, noMargin }: HeaderProps) => {
       {tab.label}
     </Tabs.Tab>
   ));
+
+  const handleLogout = () => {
+    logout();
+    navigate(ROUTES.LOGIN);
+  };
 
   return (
     <header className={cx(styles.header, { [styles.noMargin]: noMargin })}>
@@ -85,7 +92,10 @@ export const Header = ({ protect, noMargin }: HeaderProps) => {
                 </UnstyledButton>
               </Menu.Target>
               <Menu.Dropdown>
-                <Menu.Item leftSection={<IconLogout size={16} stroke={1.5} />}>
+                <Menu.Item
+                  onClick={handleLogout}
+                  leftSection={<IconLogout size={16} stroke={1.5} />}
+                >
                   Выйти
                 </Menu.Item>
               </Menu.Dropdown>
