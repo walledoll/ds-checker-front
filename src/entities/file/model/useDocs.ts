@@ -31,10 +31,15 @@ export const useUpdateAccess = () => {
   });
 };
 
-export const useGetDoc = (id: string) => {
+
+export const useGetDoc = (
+  id: string | null,
+  jobStatus: 'completed' | 'failed' | undefined,
+) => {
   return useQuery({
     queryKey: ['docs', id],
     queryFn: () => getDocBy(id),
+    enabled: !!id && (jobStatus === 'completed' || jobStatus === 'failed'),
   });
 };
 
