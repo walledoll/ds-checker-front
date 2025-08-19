@@ -51,7 +51,6 @@ export const FilesList = ({ files }: Props) => {
   console.log('uploadedDocIds:', uploadedDocIds);
   console.log('jobId:', jobId);
   console.log('jobQuery:', jobQuery);
-
   return (
     <>
       <ul className={styles.list}>

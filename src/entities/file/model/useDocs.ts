@@ -31,6 +31,7 @@ export const useUpdateAccess = () => {
   });
 };
 
+
 export const useGetDoc = (
   id: string | null,
   jobStatus: 'completed' | 'failed' | undefined,
