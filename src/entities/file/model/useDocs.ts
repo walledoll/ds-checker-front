@@ -24,7 +24,6 @@ export const useUploadDocs = () => {
   };
 };
 
-
 export const useUpdateAccess = () => {
   return useMutation({
     mutationFn: updateAccessBy,
@@ -32,14 +31,16 @@ export const useUpdateAccess = () => {
   });
 };
 
-export const useGetDoc = (id: string | null, jobStatus: 'completed' | 'failed' | undefined) => {
+export const useGetDoc = (
+  id: string | null,
+  jobStatus: 'completed' | 'failed' | undefined,
+) => {
   return useQuery({
     queryKey: ['docs', id],
     queryFn: () => getDocBy(id),
     enabled: !!id && (jobStatus === 'completed' || jobStatus === 'failed'),
   });
 };
-
 
 export const useGetPolicy = () => {
   return useQuery({

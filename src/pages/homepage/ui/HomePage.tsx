@@ -8,7 +8,6 @@ import { useFilesStore } from '@entities/file/model/store';
 import XMLViewer from 'react-xml-viewer';
 import { IconTrash, IconUpload } from '@tabler/icons-react';
 
-
 export const HomePage = () => {
   const files = useFilesStore((state) => state.files);
   const addFiles = useFilesStore((state) => state.addFiles);

@@ -1,6 +1,5 @@
 import { TokenService } from '@entities/session/libs/token';
 
-
 const API_URL = import.meta.env.VITE_API_URL;
 
 export const startCheck = async (documentIds: string[]) => {
@@ -17,13 +16,13 @@ export const startCheck = async (documentIds: string[]) => {
 
   const data = await res.json();
 
-  console.log("startCheck response:", data);
+  console.log('startCheck response:', data);
 
   if (Array.isArray(data.job_ids) && data.job_ids.length > 0) {
     return { job_id: data.job_ids[0] };
   }
 
-  throw new Error("No job_id in response");
+  throw new Error('No job_id in response');
 };
 
 export const getJobBy = async (id: string) => {
@@ -36,4 +35,3 @@ export const getJobBy = async (id: string) => {
 
   return res.json();
 };
-

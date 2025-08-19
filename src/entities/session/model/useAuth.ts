@@ -21,4 +21,3 @@ export const useAuthMe = () => {
     queryKey: ['auth'],
   });
 };
-
