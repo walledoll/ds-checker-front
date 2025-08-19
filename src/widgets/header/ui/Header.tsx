@@ -2,6 +2,7 @@ import {
   Container,
   Group,
   Menu,
+  Modal,
   Tabs,
   Text,
   UnstyledButton,
@@ -9,10 +10,12 @@ import {
 import styles from './Header.module.scss';
 import { useState } from 'react';
 import cx from 'clsx';
-import { IconChevronDown, IconLogout } from '@tabler/icons-react';
+import { IconChevronDown, IconLogout, IconSettings } from '@tabler/icons-react';
 import { useLocation, useNavigate } from 'react-router';
 import { ROUTES } from '@app/router';
 import { useLogout } from '@entities/session/model/useAuth';
+import { useDisclosure } from '@mantine/hooks';
+import { ChangePasswordForm } from '@widgets/change-password-form';
 
 interface HeaderProps {
   protect?: boolean;
@@ -42,6 +45,7 @@ export const Header = ({ protect, noMargin }: HeaderProps) => {
   const navigate = useNavigate();
   const location = useLocation();
   const { mutate: logout } = useLogout();
+  const [opened, { open, close }] = useDisclosure(false);
 
   const activeTab =
     tabs.find((tab) => tab.path === location.pathname)?.value || 'home';
@@ -59,6 +63,19 @@ export const Header = ({ protect, noMargin }: HeaderProps) => {
 
   return (
     <header className={cx(styles.header, { [styles.noMargin]: noMargin })}>
+      <Modal
+        opened={opened}
+        onClose={close}
+        title="Смена пароля"
+        overlayProps={{
+          backgroundOpacity: 0.55,
+          blur: 3,
+        }}
+        centered
+      >
+        <ChangePasswordForm />
+      </Modal>
+
       <Container className={styles.mainSection} size={'1280px'}>
         <Group justify="space-between">
           <img
@@ -92,6 +109,13 @@ export const Header = ({ protect, noMargin }: HeaderProps) => {
                 </UnstyledButton>
               </Menu.Target>
               <Menu.Dropdown>
+                <Menu.Label>Настройки</Menu.Label>
+                <Menu.Item
+                  onClick={open}
+                  leftSection={<IconSettings size={16} stroke={1.5} />}
+                >
+                  Сменить пароль
+                </Menu.Item>
                 <Menu.Item
                   onClick={handleLogout}
                   leftSection={<IconLogout size={16} stroke={1.5} />}
