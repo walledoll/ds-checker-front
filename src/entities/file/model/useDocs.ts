@@ -1,4 +1,4 @@
-import { useMutation, useQuery } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   deleteDocBy,
   getDocBy,
@@ -51,15 +51,24 @@ export const useGetPolicy = () => {
 };
 
 export const useDeleteDoc = () => {
+  const queryClient = useQueryClient();
+
   return useMutation({
     mutationFn: deleteDocBy,
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: ['docs'],
+        exact: false,
+      });
+    },
   });
 };
 
 export const useGetDocs = (params: {
   page: number;
   limit: number;
-  sort?: string;
+  sortByDate?: string;
+  filterByStatus?: string;
   search?: string;
 }) => {
   return useQuery({
