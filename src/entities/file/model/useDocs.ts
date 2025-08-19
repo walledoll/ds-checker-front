@@ -38,7 +38,7 @@ export const useGetDoc = (
 ) => {
   return useQuery({
     queryKey: ['docs', id],
-    queryFn: () => getDocBy(id),
+    queryFn: () => getDocBy(id as string),
     enabled: !!id && (jobStatus === 'completed' || jobStatus === 'failed'),
   });
 };

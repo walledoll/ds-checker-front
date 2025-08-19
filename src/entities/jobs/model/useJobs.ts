@@ -11,7 +11,7 @@ export const useStartJob = () => {
 export const useGetJob = (id: string | null | undefined) => {
   return useQuery({
     queryKey: ['jobs', id],
-    queryFn: () => getJobBy(id),
+    queryFn: () => getJobBy(id as string),
     enabled: !!id,
   });
 };
