@@ -48,3 +48,29 @@ export const deleteDocBy = async (id: string) => {
   });
   if (!res.ok) throw new Error('Error deleting doc');
 };
+
+export const getDocs = async ({
+  page,
+  limit,
+  sort,
+  search,
+}: {
+  page: number;
+  limit: number;
+  sort?: string;
+  search?: string;
+}) => {
+  const params = new URLSearchParams({
+    page: page.toString(),
+    limit: limit.toString(),
+  });
+
+  if (sort) params.append('sort', sort);
+  if (search) params.append('search', search);
+
+  const res = await fetch(`${API_URL}/documents?${params.toString()}`, {
+    headers: { Authorization: `Bearer ${TokenService.get()}` },
+  });
+  if (!res.ok) throw new Error('Error to get docs');
+  return res.json();
+};

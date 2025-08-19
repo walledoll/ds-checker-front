@@ -2,6 +2,7 @@ import { useMutation, useQuery } from '@tanstack/react-query';
 import {
   deleteDocBy,
   getDocBy,
+  getDocs,
   getPolicy,
   updateAccessBy,
   uploadDocs,
@@ -31,7 +32,6 @@ export const useUpdateAccess = () => {
   });
 };
 
-
 export const useGetDoc = (
   id: string | null,
   jobStatus: 'completed' | 'failed' | undefined,
@@ -53,5 +53,17 @@ export const useGetPolicy = () => {
 export const useDeleteDoc = () => {
   return useMutation({
     mutationFn: deleteDocBy,
+  });
+};
+
+export const useGetDocs = (params: {
+  page: number;
+  limit: number;
+  sort?: string;
+  search?: string;
+}) => {
+  return useQuery({
+    queryKey: ['docs', params],
+    queryFn: () => getDocs(params),
   });
 };
