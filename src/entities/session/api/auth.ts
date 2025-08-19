@@ -58,3 +58,25 @@ export const authMe = async () => {
   if (!res.ok) throw new Error('Error to refresh token');
   return res.json();
 };
+
+export const changePassword = async (data: {
+  'oldPassword': string;
+  'newPassword': string;
+}) => {
+  const res = await fetch(`${API_URL}/auth/change-password`, {
+    method: 'POST',
+    headers: {
+      'Authorization': `Bearer ${TokenService.get()}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(data),
+  });
+  if (!res.ok) throw new Error('Failed to change password');
+
+  const contentLength = res.headers.get('content-length');
+  if (contentLength === '0' || res.status === 204) {
+    return null;
+  }
+
+  return await res.json();
+};
