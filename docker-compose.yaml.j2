@@ -99,10 +99,8 @@ services:
 
 
   frontend:
-    image: "it-camp.innoca.local:5005/team38/client:{{ client_tag | default('latest') }}"
+    image: "it-camp.innoca.local:5005/team38/client:latest"
     container_name: frontend
-    depends_on:
-      - backend
     ports:
       - "3000:80"   
     networks:
