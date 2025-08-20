@@ -14,6 +14,7 @@ interface FileItemProps {
   isSelected: boolean;
   onSelect: () => void;
   onRemove: () => void;
+  isCheckStarted: boolean;
 }
 
 export const FileItem = ({
@@ -22,6 +23,7 @@ export const FileItem = ({
   docId,
   jobId,
   isSelected,
+  isCheckStarted,
   onSelect,
   onRemove,
 }: FileItemProps) => {
@@ -44,8 +46,9 @@ export const FileItem = ({
     }
   };
 
+  const isLoading = (isDocPending || isJobPending) && isCheckStarted;
+
   const result = getResult();
-  const isLoading = isJobPending || isDocPending;
 
   /*
   const getStatusIcon = () => {

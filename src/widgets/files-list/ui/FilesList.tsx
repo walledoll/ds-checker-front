@@ -14,8 +14,10 @@ export const FilesList = ({ files }: Props) => {
   const removeFile = useFilesStore((state) => state.removeFile);
   const selectFile = useFilesStore((state) => state.selectFile);
   const selectedFileIndex = useFilesStore((state) => state.selectedFileIndex);
+  const isCheckStarted = useFilesStore((state) => state.isCheckStarted);
+  const setCheckStarted = useFilesStore((state) => state.setCheckStarted);
   const { mutate:upload, uploadedDocIds } = useUploadDocs();
-  const { mutate: startJob, jobIds } = useStartJob();
+  const { mutate: startJob, jobIds, isPending } = useStartJob();
 
   const handleUploadClick = async () => {
     try {
@@ -28,6 +30,7 @@ export const FilesList = ({ files }: Props) => {
   };
 
   const handleStartJobClick = async () => {
+    setCheckStarted(true);
     try{
       if (uploadedDocIds.length) {
         await startJob(uploadedDocIds);
@@ -53,6 +56,7 @@ export const FilesList = ({ files }: Props) => {
             isSelected={selectedFileIndex === index}
             onSelect={() => selectFile(index)}
             onRemove={() => removeFile(index)}
+            isCheckStarted={isCheckStarted}
           />
         ))}
       </ul>
@@ -67,7 +71,7 @@ export const FilesList = ({ files }: Props) => {
           disabled={!uploadedDocIds.length}
           className={styles.checkBtn}
         >
-          ЗАПУСТИТЬ ПРОВЕРКУ
+          {isPending ? 'ПРОВЕРКА...' : 'ЗАПУСТИТЬ ПРОВЕРКУ'}
         </button>
       </Flex>
     </>

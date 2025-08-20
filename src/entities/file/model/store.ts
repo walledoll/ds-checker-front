@@ -7,7 +7,10 @@ interface FileStore {
   selectedFileIndex: number | null;
   status: string;
   reports: Record<number, VerificationReport | null>; 
+  isCheckStarted: boolean;
 
+  setCheckStarted: (value: boolean) => void;
+  resetCheckStarted: () => void;
   addFiles: (files: File[]) => void;
   removeFile: (index: number) => void;
   setFileContent: (content: string) => void;
@@ -93,4 +96,8 @@ export const useFilesStore = create<FileStore>((set, get) => ({
       delete newReports[index];
       return { reports: newReports };
     }),
+  isCheckStarted: false,
+
+  setCheckStarted: (value) => set({ isCheckStarted: value }),
+  resetCheckStarted: () => set({ isCheckStarted: false }),
 }));
