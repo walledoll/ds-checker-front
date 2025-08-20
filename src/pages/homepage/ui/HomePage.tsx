@@ -7,6 +7,7 @@ import { FilesList } from '@widgets/files-list';
 import { useFilesStore } from '@entities/file/model/store';
 import XMLViewer from 'react-xml-viewer';
 import { IconTrash, IconUpload } from '@tabler/icons-react';
+import { CryptoProReport } from '@widgets/report/ui/Report';
 
 export const HomePage = () => {
   const files = useFilesStore((state) => state.files);
@@ -14,6 +15,9 @@ export const HomePage = () => {
   const fileContent = useFilesStore((state) => state.fileContent);
   const clearFiles = useFilesStore((state) => state.clearFiles);
   const selectedFileIndex = useFilesStore((state) => state.selectedFileIndex);
+  const report = useFilesStore((state) =>
+  selectedFileIndex !== null ? state.getReport(selectedFileIndex) : null
+);
   const openRef = useRef<() => void>(null);
 
   return (
@@ -36,7 +40,26 @@ export const HomePage = () => {
           </Box>
           <Box p="md">
             {selectedFileIndex !== null ? (
-              <XMLViewer xml={fileContent} showLineNumbers collapsible />
+              <XMLViewer xml={fileContent} showLineNumbers collapsible initialCollapsedDepth={1}/>
+            ) : (
+              <Text fw={500} size="sm" c="dimmed">
+                Выберите файл
+              </Text>
+            )}
+          </Box>
+        </Card>
+
+        <Card withBorder shadow="sm" radius="md" p={0} w="100%" >
+          <Box p="md" style={{ backgroundColor: 'var(--color-gray-light)' }}>
+            <Text fw={500} size="sm">
+              Отчет{' '}
+              {selectedFileIndex !== null &&
+                `(${files[selectedFileIndex]?.name})`}
+            </Text>
+          </Box>
+          <Box p="md">
+            {selectedFileIndex !== null ? (
+              <CryptoProReport report={report}/>
             ) : (
               <Text fw={500} size="sm" c="dimmed">
                 Выберите файл

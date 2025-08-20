@@ -19,9 +19,8 @@ import { toast } from 'react-toastify';
 type form = z.infer<typeof schema>;
 
 export const RegisterForm = () => {
-  const isMobile = useMediaQuery('(max-width: 768px)');
   const isTiny = useMediaQuery('(max-width: 480px)');
-  const size = isTiny ? 'sm' : isMobile ? 'md' : 'lg';
+  const size = isTiny ? 'sm' : 'md';
 
   const { mutateAsync: registerUser } = useRegister();
   const navigate = useNavigate();
