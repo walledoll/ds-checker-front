@@ -1,11 +1,12 @@
 import { HistoryFile } from '@entities/file';
 import { Badge, Button, Table } from '@mantine/core';
 import styles from './HistoryTable.module.scss';
-import { IconTrash } from '@tabler/icons-react';
+import { IconEye, IconTrash } from '@tabler/icons-react';
 import { useDeleteDoc } from '@entities/file/model/useDocs';
 
 interface Props {
   historyFiles: HistoryFile[];
+  handlePreview: (id: string) => void;
 }
 
 const statusColors: Record<HistoryFile['status'], string> = {
@@ -43,6 +44,7 @@ export const HistoryTable = (props: Props) => {
           <Table.Th>Название файла</Table.Th>
           <Table.Th>Статус</Table.Th>
           <Table.Th>Время загрузки</Table.Th>
+          <Table.Th>Предпросмотр</Table.Th>
           <Table.Th>Удалить</Table.Th>
         </Table.Tr>
       </Table.Thead>
@@ -63,6 +65,16 @@ export const HistoryTable = (props: Props) => {
                 hour: '2-digit',
                 minute: '2-digit',
               })}
+            </Table.Td>
+            <Table.Td>
+              <Button
+                variant="subtle"
+                color={'var(--color-blue)'}
+                onClick={() => props.handlePreview(file.id)}
+                w={'100%'}
+              >
+                <IconEye />
+              </Button>
             </Table.Td>
             <Table.Td>
               <Button
