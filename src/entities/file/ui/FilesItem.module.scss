@@ -1,3 +1,4 @@
+$color-error: #fa5252;
 .item {
   display: flex;
   flex-direction: column;
@@ -69,4 +70,12 @@
   flex-direction: row;
   align-items: center;
   justify-content: space-between;
+}
+
+.error{
+  color: $color-error;
+}
+
+.success{
+  color: rgb(9, 178, 9)
 }

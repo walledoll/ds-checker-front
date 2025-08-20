@@ -20,10 +20,10 @@ export const FilesList = ({ files }: Props) => {
   const handleUploadClick = async () => {
     try {
       await upload(files);
-      toast.success('Файлы успешно загружены');
+      toast.success('Файлы успешно загружены на сервер');
     } catch (error) {
       console.error('Ошибка загрузки:', error);
-      toast.error('Ошибка загрузки файлов');
+      toast.error('Ошибка загрузки файлов на сервер');
     }
   };
 

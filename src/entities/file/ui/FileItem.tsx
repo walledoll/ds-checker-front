@@ -47,6 +47,7 @@ export const FileItem = ({
   const result = getResult();
   const isLoading = isJobPending || isDocPending;
 
+  /*
   const getStatusIcon = () => {
     if (isLoading) return null;
     
@@ -61,8 +62,7 @@ export const FileItem = ({
     
     return null;
   };
-
-  const statusIcon = getStatusIcon();
+  */
 
   return (
     <li
@@ -89,16 +89,11 @@ export const FileItem = ({
       </div>
       
       <div className={styles.status}>
-        {isLoading ? (
+        {isLoading && 
           <Loader size="xs" />
-        ) : statusIcon ? (
-          <span>
-            {statusIcon}
-          </span>
-        ) : null}
-
+        }
         {result && (
-          <div className={styles.tooltip}>{result.message}</div>
+          <div className={result.success ? styles.success : styles.error}>{result.message}</div>
         )}
       </div>
     </li>
