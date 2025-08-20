@@ -1,11 +1,10 @@
-import { IconX } from '@tabler/icons-react';
+import { Flex } from '@mantine/core';
 import styles from './FilesList.module.scss';
 import { useFilesStore } from '@entities/file/model/store';
-import { Flex } from '@mantine/core';
-import clsx from 'clsx';
-import { useGetDoc, useUploadDocs } from '@entities/file/model/useDocs';
-import { useGetJob, useStartJob } from '@entities/jobs/model/useJobs';
-import { useState } from 'react';
+import { useUploadDocs } from '@entities/file/model/useDocs';
+import { useStartJob } from '@entities/jobs/model/useJobs';
+import { FileItem } from '@entities/file/ui/FileItem';
+import { toast } from 'react-toastify';
 
 interface Props {
   files: File[];
@@ -15,73 +14,53 @@ export const FilesList = ({ files }: Props) => {
   const removeFile = useFilesStore((state) => state.removeFile);
   const selectFile = useFilesStore((state) => state.selectFile);
   const selectedFileIndex = useFilesStore((state) => state.selectedFileIndex);
-
-  const { mutate: upload, uploadedDocIds } = useUploadDocs();
-  const { mutate: startJob } = useStartJob();
-
-  const [jobId, setJobId] = useState<string | null>(null);
+  const isCheckStarted = useFilesStore((state) => state.isCheckStarted);
+  const setCheckStarted = useFilesStore((state) => state.setCheckStarted);
+  const { mutate:upload, uploadedDocIds } = useUploadDocs();
+  const { mutate: startJob, jobIds, isPending } = useStartJob();
 
   const handleUploadClick = async () => {
     try {
       await upload(files);
+      toast.success('Файлы успешно загружены на сервер');
     } catch (error) {
       console.error('Ошибка загрузки:', error);
+      toast.error('Ошибка загрузки файлов на сервер');
     }
   };
 
   const handleStartJobClick = async () => {
-    if (!uploadedDocIds.length) return;
-    await startJob(uploadedDocIds, {
-      onSuccess: (data) => {
-        setJobId(data.job_id);
-      },
-      onError: (error) => {
-        console.error('Ошибка запуска задачи:', error);
-      },
-    });
+    setCheckStarted(true);
+    try{
+      if (uploadedDocIds.length) {
+        await startJob(uploadedDocIds);
+      toast.success('Файлы отправлены на проверку');
+    }
+    }
+    catch(e){
+      console.log(e);
+      toast.error('Ошибка отправки файлов');
+    }
   };
 
-  const jobQuery = useGetJob(jobId); // опрос статуса задачи
-
-  const { data } = useGetDoc(
-    uploadedDocIds[0],
-    jobQuery.data?.status, // только если status == completed/failed
-  );
-
-  console.log('uploadedDocIds:', uploadedDocIds);
-  console.log('jobId:', jobId);
-  console.log('jobQuery:', jobQuery);
   return (
     <>
       <ul className={styles.list}>
         {files.map((file, index) => (
-          <li
-            className={clsx(styles.item, {
-              [styles.selected]: selectedFileIndex === index,
-            })}
-            key={uploadedDocIds[index] ? uploadedDocIds[index] : index}
-            onClick={() => selectFile(index)}
-            title={file.name}
-          >
-            <span className={styles.name}>{file.name}</span>
-            {data && data.document_id === uploadedDocIds[index] ? (
-              <div>
-                <div>{JSON.stringify(data.status)}</div>
-                <div>{JSON.stringify(data?.cryptopro_response, null, 2)}</div>
-              </div>
-            ) : (
-              <div></div>
-            )}
-            <button
-              className={styles.deleteBtn}
-              onClick={() => removeFile(index)}
-              title=""
-            >
-              <IconX size="1rem" color="red" />
-            </button>
-          </li>
+          <FileItem
+            key={uploadedDocIds[index] || index}
+            file={file}
+            index={index}
+            docId={uploadedDocIds[index]}
+            jobId={jobIds[index]}
+            isSelected={selectedFileIndex === index}
+            onSelect={() => selectFile(index)}
+            onRemove={() => removeFile(index)}
+            isCheckStarted={isCheckStarted}
+          />
         ))}
       </ul>
+
       <Flex justify={'space-between'} gap={'md'}>
         <button onClick={handleUploadClick} className={styles.checkBtn}>
           ЗАГРУЗИТЬ ФАЙЛ
@@ -92,16 +71,9 @@ export const FilesList = ({ files }: Props) => {
           disabled={!uploadedDocIds.length}
           className={styles.checkBtn}
         >
-          ЗАПУСТИТЬ ЗАДАЧУ
+          {isPending ? 'ПРОВЕРКА...' : 'ЗАПУСТИТЬ ПРОВЕРКУ'}
         </button>
       </Flex>
-
-      {/* Статус */}
-      {jobId && (
-        <div>
-          <p>Статус задачи: {jobQuery.data?.status || 'ожидание...'}</p>
-        </div>
-      )}
     </>
   );
 };
