@@ -4,6 +4,8 @@ import { HistoryTable } from '@widgets/history-table';
 import { useState } from 'react';
 import styles from './HistoryPage.module.scss';
 import { useGetDocs } from '@entities/file/model/useDocs';
+import { useDisclosure } from '@mantine/hooks';
+import { PreviewFileModal } from '@widgets/preview-file-modal';
 
 const SortOrder = {
   NEWEST: 'date_desc',
@@ -13,6 +15,9 @@ const SortOrder = {
 type TimeSortOrder = (typeof SortOrder)[keyof typeof SortOrder];
 
 const HistoryPage = () => {
+  const [opened, { open, close }] = useDisclosure(false);
+  const [selectedDocId, setSelectedDocId] = useState<string | null>(null);
+
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState<string | null>(null);
   const [timeSort, setTimeSort] = useState<TimeSortOrder>(SortOrder.NEWEST);
@@ -26,8 +31,19 @@ const HistoryPage = () => {
     filterByStatus: statusFilter || undefined,
   });
 
+  const handlePreview = (id: string) => {
+    setSelectedDocId(id);
+    open();
+  };
+
   return (
     <div>
+      <PreviewFileModal
+        opened={opened}
+        close={close}
+        selectedDocId={selectedDocId}
+      />
+
       <div className={styles.filters}>
         <TextInput
           placeholder="Поиск по названию"
@@ -69,14 +85,18 @@ const HistoryPage = () => {
         </div>
       ) : (
         <>
-          <HistoryTable historyFiles={data.items} />
+          <HistoryTable
+            historyFiles={data.items}
+            handlePreview={handlePreview}
+          />
 
           {data.total > 0 && (
             <div className={styles.pagination}>
               <Pagination
                 value={activePage}
                 onChange={setPage}
-                total={Math.ceil(data.total / (Number(pageSize) || 10))}
+                total={Math.ceil(data.total / Number(pageSize))}
+                color={'var(--color-blue)'}
               />
 
               <Select

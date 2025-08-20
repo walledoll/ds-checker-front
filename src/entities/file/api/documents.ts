@@ -77,3 +77,11 @@ export const getDocs = async ({
   if (!res.ok) throw new Error('Error to get docs');
   return res.json();
 };
+
+export const getDocPreview = async (id: string) => {
+  const res = await fetch(`${API_URL}/documents/${id}/preview`, {
+    headers: { Authorization: `Bearer ${TokenService.get()}` },
+  });
+  if (!res.ok) throw new Error('Error to get doc preview');
+  return res.text();
+};
