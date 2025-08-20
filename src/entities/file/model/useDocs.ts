@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   deleteDocBy,
   getDocBy,
+  getDocPreview,
   getDocs,
   getPolicy,
   updateAccessBy,
@@ -74,5 +75,13 @@ export const useGetDocs = (params: {
   return useQuery({
     queryKey: ['docs', params],
     queryFn: () => getDocs(params),
+  });
+};
+
+export const useGetDocPreview = (id: string | null) => {
+  return useQuery({
+    queryKey: ['docs', id, 'preview'],
+    queryFn: () => getDocPreview(id as string),
+    enabled: !!id,
   });
 };
