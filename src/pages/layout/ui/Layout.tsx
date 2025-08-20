@@ -3,10 +3,17 @@ import { AppShell, Loader } from '@mantine/core';
 import { Header } from '@widgets/header';
 import styles from './Layout.module.scss';
 import { Suspense } from 'react';
-import { User } from '@entities/user';
+interface authData{
+  fullName: string;
+  email: string;
+}
+
+interface OutletContextType {
+  data: authData;
+}
 
 export const Layout = () => {
-  const {data} = useOutletContext();
+  const {data} = useOutletContext<OutletContextType>();
   return (
     <AppShell header={{ height: 97 }}>
       <AppShell.Header>

@@ -17,12 +17,7 @@ export const startCheck = async (documentIds: string[]) => {
   const data = await res.json();
 
   console.log('startCheck response:', data);
-
-  if (Array.isArray(data.job_ids) && data.job_ids.length > 0) {
-    return { job_id: data.job_ids[0] };
-  }
-
-  throw new Error('No job_id in response');
+  return data;
 };
 
 export const getJobBy = async (id: string) => {

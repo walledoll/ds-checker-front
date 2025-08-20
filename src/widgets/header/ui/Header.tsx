@@ -20,7 +20,7 @@ import { ChangePasswordForm } from '@widgets/change-password-form';
 interface HeaderProps {
   protect?: boolean;
   noMargin?: boolean;
-  fullname: string
+  fullname?: string
 }
 
 const tabs = [
