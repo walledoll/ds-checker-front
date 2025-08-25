@@ -2,11 +2,11 @@ import { HistoryFile } from '@entities/file';
 import { Badge, Button, Table } from '@mantine/core';
 import styles from './HistoryTable.module.scss';
 import { IconEye, IconTrash } from '@tabler/icons-react';
-import { useDeleteDoc } from '@entities/file/model/useDocs';
 
 interface Props {
   historyFiles: HistoryFile[];
   handlePreview: (id: string) => void;
+  handleDelete: (id: string) => void;
 }
 
 const statusColors: Record<HistoryFile['status'], string> = {
@@ -17,16 +17,6 @@ const statusColors: Record<HistoryFile['status'], string> = {
 };
 
 export const HistoryTable = (props: Props) => {
-  const { mutate: deleteDoc } = useDeleteDoc();
-
-  const handleDelete = (id: string) => {
-    try {
-      deleteDoc(id);
-    } catch (error) {
-      console.error('Ошибка удаления:', error);
-    }
-  };
-
   if (props.historyFiles.length === 0) {
     return <div>Нет загруженных файлов</div>;
   }
@@ -80,7 +70,7 @@ export const HistoryTable = (props: Props) => {
               <Button
                 variant="subtle"
                 color="red"
-                onClick={() => handleDelete(file.id)}
+                onClick={() => props.handleDelete(file.id)}
                 w={'100%'}
               >
                 <IconTrash />

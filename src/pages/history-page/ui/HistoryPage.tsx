@@ -6,6 +6,8 @@ import styles from './HistoryPage.module.scss';
 import { useGetDocs } from '@entities/file/model/useDocs';
 import { useDisclosure } from '@mantine/hooks';
 import { PreviewFileModal } from '@widgets/preview-file-modal';
+import { DeleteFileConfirmation } from '@widgets/delete-file-confirmation';
+import { HistoryFile } from '@entities/file';
 
 const SortOrder = {
   NEWEST: 'date_desc',
@@ -15,8 +17,14 @@ const SortOrder = {
 type TimeSortOrder = (typeof SortOrder)[keyof typeof SortOrder];
 
 const HistoryPage = () => {
-  const [opened, { open, close }] = useDisclosure(false);
+  const [previewOpened, { open: openPreview, close: closePreview }] =
+    useDisclosure(false);
   const [selectedDocId, setSelectedDocId] = useState<string | null>(null);
+
+  const [deleteOpened, { open: openDelete, close: closeDelete }] =
+    useDisclosure(false);
+  const [selectedDocToDelete, setSelectedDocToDelete] =
+    useState<HistoryFile | null>(null);
 
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState<string | null>(null);
@@ -33,17 +41,18 @@ const HistoryPage = () => {
 
   const handlePreview = (id: string) => {
     setSelectedDocId(id);
-    open();
+    openPreview();
+  };
+
+  const handleDelete = (id: string) => {
+    setSelectedDocToDelete(() =>
+      data.items.find((doc: HistoryFile) => doc.id === id),
+    );
+    openDelete();
   };
 
   return (
     <div>
-      <PreviewFileModal
-        opened={opened}
-        close={close}
-        selectedDocId={selectedDocId}
-      />
-
       <div className={styles.filters}>
         <TextInput
           placeholder="Поиск по названию"
@@ -88,6 +97,7 @@ const HistoryPage = () => {
           <HistoryTable
             historyFiles={data.items}
             handlePreview={handlePreview}
+            handleDelete={handleDelete}
           />
 
           {data.total > 0 && (
@@ -114,6 +124,18 @@ const HistoryPage = () => {
           )}
         </>
       )}
+
+      <PreviewFileModal
+        opened={previewOpened}
+        close={closePreview}
+        selectedDocId={selectedDocId}
+      />
+
+      <DeleteFileConfirmation
+        opened={deleteOpened}
+        close={closeDelete}
+        selectedDoc={selectedDocToDelete}
+      />
     </div>
   );
 };
