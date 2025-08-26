@@ -1,16 +1,18 @@
 import { ROUTES } from '@app/router';
 import { useLogout } from '@entities/session/model/useAuth';
-import { Group, Menu, Text, UnstyledButton } from '@mantine/core';
+import { Group, Menu, Modal, Text, UnstyledButton } from '@mantine/core';
 import { IconChevronDown, IconLogout, IconSettings } from '@tabler/icons-react';
 import { useNavigate } from 'react-router';
 import styles from './UserProfileMenu.module.scss';
+import { ChangePasswordForm } from '@widgets/change-password-form';
+import { useDisclosure } from '@mantine/hooks';
 
 interface Props {
   fullname: string;
-  open: () => void;
 }
 
 export const UserProfileMenu = (props: Props) => {
+  const [opened, { open, close }] = useDisclosure(false);
   const { mutate: logout } = useLogout();
   const navigate = useNavigate();
 
@@ -39,7 +41,7 @@ export const UserProfileMenu = (props: Props) => {
       <Menu.Dropdown>
         <Menu.Label>Настройки</Menu.Label>
         <Menu.Item
-          onClick={props.open}
+          onClick={open}
           leftSection={<IconSettings size={16} stroke={1.5} />}
         >
           Сменить пароль
@@ -51,6 +53,19 @@ export const UserProfileMenu = (props: Props) => {
           Выйти
         </Menu.Item>
       </Menu.Dropdown>
+
+      <Modal
+        opened={opened}
+        onClose={close}
+        title="Смена пароля"
+        overlayProps={{
+          backgroundOpacity: 0.55,
+          blur: 3,
+        }}
+        centered
+      >
+        <ChangePasswordForm />
+      </Modal>
     </Menu>
   );
 };
