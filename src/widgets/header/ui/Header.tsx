@@ -1,21 +1,12 @@
-import {
-  Container,
-  Group,
-  Menu,
-  Modal,
-  Tabs,
-  Text,
-  UnstyledButton,
-} from '@mantine/core';
+import { Container, Group, Modal, Tabs } from '@mantine/core';
 import styles from './Header.module.scss';
 import cx from 'clsx';
-import { IconChevronDown, IconLogout, IconSettings } from '@tabler/icons-react';
 import { useLocation, useNavigate } from 'react-router';
 import { ROUTES } from '@app/router';
-import { useLogout } from '@entities/session/model/useAuth';
 import { useDisclosure } from '@mantine/hooks';
 import { ChangePasswordForm } from '@widgets/change-password-form';
 import { NotificationsMenu } from '@widgets/notifications-menu';
+import { UserProfileMenu } from '@widgets/user-profile-menu';
 
 interface HeaderProps {
   protect?: boolean;
@@ -39,7 +30,6 @@ const tabs = [
 export const Header = ({ protect, noMargin, fullname }: HeaderProps) => {
   const navigate = useNavigate();
   const location = useLocation();
-  const { mutate: logout } = useLogout();
   const [opened, { open, close }] = useDisclosure(false);
 
   const activeTab =
@@ -50,11 +40,6 @@ export const Header = ({ protect, noMargin, fullname }: HeaderProps) => {
       {tab.label}
     </Tabs.Tab>
   ));
-
-  const handleLogout = () => {
-    logout();
-    navigate(ROUTES.LOGIN);
-  };
 
   return (
     <header className={cx(styles.header, { [styles.noMargin]: noMargin })}>
@@ -84,38 +69,7 @@ export const Header = ({ protect, noMargin, fullname }: HeaderProps) => {
             <div className={styles.userSection}>
               <NotificationsMenu />
 
-              <Menu
-                width={260}
-                position="bottom-end"
-                transitionProps={{ transition: 'pop-top-right' }}
-                withinPortal
-              >
-                <Menu.Target>
-                  <UnstyledButton className={styles.user}>
-                    <Group gap={7} p={10}>
-                      <Text fw={500} size="sm" lh={1} mr={3}>
-                        {fullname}
-                      </Text>
-                      <IconChevronDown size={12} stroke={1.5} />
-                    </Group>
-                  </UnstyledButton>
-                </Menu.Target>
-                <Menu.Dropdown>
-                  <Menu.Label>Настройки</Menu.Label>
-                  <Menu.Item
-                    onClick={open}
-                    leftSection={<IconSettings size={16} stroke={1.5} />}
-                  >
-                    Сменить пароль
-                  </Menu.Item>
-                  <Menu.Item
-                    onClick={handleLogout}
-                    leftSection={<IconLogout size={16} stroke={1.5} />}
-                  >
-                    Выйти
-                  </Menu.Item>
-                </Menu.Dropdown>
-              </Menu>
+              <UserProfileMenu fullname={fullname || ''} open={open} />
             </div>
           ) : (
             <h1 className={styles.verify}>

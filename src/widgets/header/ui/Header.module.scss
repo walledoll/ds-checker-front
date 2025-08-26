@@ -23,12 +23,6 @@
   gap: var(--mantine-spacing-xs);
 }
 
-.user {
-  &:hover {
-    background-color: var(--mantine-color-gray-2);
-  }
-}
-
 .tabsList {
   &::before {
     display: none;
