@@ -4,7 +4,7 @@ import { HistoryTable } from '@widgets/history-table';
 import { useState } from 'react';
 import styles from './HistoryPage.module.scss';
 import { useGetDocs } from '@entities/file/model/useDocs';
-import { useDisclosure } from '@mantine/hooks';
+import { useDebouncedValue, useDisclosure } from '@mantine/hooks';
 import { PreviewFileModal } from '@widgets/preview-file-modal';
 import { DeleteFileConfirmation } from '@widgets/delete-file-confirmation';
 import { HistoryFile } from '@entities/file';
@@ -27,6 +27,8 @@ const HistoryPage = () => {
     useState<HistoryFile | null>(null);
 
   const [searchQuery, setSearchQuery] = useState('');
+  const [debounced] = useDebouncedValue(searchQuery, 200);
+
   const [statusFilter, setStatusFilter] = useState<string | null>(null);
   const [timeSort, setTimeSort] = useState<TimeSortOrder>(SortOrder.NEWEST);
   const [activePage, setPage] = useState(1);
@@ -34,7 +36,7 @@ const HistoryPage = () => {
   const { data, isLoading } = useGetDocs({
     page: activePage - 1,
     limit: Number(pageSize) || 10,
-    search: searchQuery,
+    search: debounced,
     sortByDate: timeSort,
     filterByStatus: statusFilter || undefined,
   });
