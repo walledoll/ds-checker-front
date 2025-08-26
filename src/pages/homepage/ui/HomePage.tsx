@@ -16,8 +16,8 @@ export const HomePage = () => {
   const clearFiles = useFilesStore((state) => state.clearFiles);
   const selectedFileIndex = useFilesStore((state) => state.selectedFileIndex);
   const report = useFilesStore((state) =>
-  selectedFileIndex !== null ? state.getReport(selectedFileIndex) : null
-);
+    selectedFileIndex !== null ? state.getReport(selectedFileIndex) : null,
+  );
   const openRef = useRef<() => void>(null);
 
   return (
@@ -32,7 +32,16 @@ export const HomePage = () => {
       >
         <Card withBorder shadow="sm" radius="md" p={0} w="100%">
           <Box p="md" style={{ backgroundColor: 'var(--color-gray-light)' }}>
-            <Text fw={500} size="sm">
+            <Text
+              className={styles.previewTitle}
+              fw={500}
+              size="sm"
+              title={
+                (selectedFileIndex !== null &&
+                  files[selectedFileIndex]?.name) ||
+                ''
+              }
+            >
               Предпросмотр{' '}
               {selectedFileIndex !== null &&
                 `(${files[selectedFileIndex]?.name})`}
@@ -40,7 +49,12 @@ export const HomePage = () => {
           </Box>
           <Box p="md">
             {selectedFileIndex !== null ? (
-              <XMLViewer xml={fileContent} showLineNumbers collapsible initialCollapsedDepth={1}/>
+              <XMLViewer
+                xml={fileContent}
+                showLineNumbers
+                collapsible
+                initialCollapsedDepth={1}
+              />
             ) : (
               <Text fw={500} size="sm" c="dimmed">
                 Выберите файл
@@ -49,9 +63,18 @@ export const HomePage = () => {
           </Box>
         </Card>
 
-        <Card withBorder shadow="sm" radius="md" p={0} w="100%" >
+        <Card withBorder shadow="sm" radius="md" p={0} w="100%">
           <Box p="md" style={{ backgroundColor: 'var(--color-gray-light)' }}>
-            <Text fw={500} size="sm">
+            <Text
+              className={styles.reportTitle}
+              fw={500}
+              size="sm"
+              title={
+                (selectedFileIndex !== null &&
+                  files[selectedFileIndex]?.name) ||
+                ''
+              }
+            >
               Отчет{' '}
               {selectedFileIndex !== null &&
                 `(${files[selectedFileIndex]?.name})`}
@@ -59,7 +82,7 @@ export const HomePage = () => {
           </Box>
           <Box p="md">
             {selectedFileIndex !== null ? (
-              <CryptoProReport report={report}/>
+              <CryptoProReport report={report} />
             ) : (
               <Text fw={500} size="sm" c="dimmed">
                 Выберите файл
