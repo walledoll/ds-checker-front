@@ -1,22 +1,25 @@
 import { Loader, Pagination, Select, TextInput } from '@mantine/core';
 import { IconSearch } from '@tabler/icons-react';
 import { HistoryTable } from '@widgets/history-table';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import styles from './HistoryPage.module.scss';
 import { useGetDocs } from '@entities/file/model/useDocs';
 import { useDebouncedValue, useDisclosure } from '@mantine/hooks';
 import { PreviewFileModal } from '@widgets/preview-file-modal';
 import { DeleteFileConfirmation } from '@widgets/delete-file-confirmation';
 import { HistoryFile } from '@entities/file';
+import { useURLState } from '@shared/hooks/use-url-state';
 
-const SortOrder = {
+const SORT_ORDER = {
   NEWEST: 'date_desc',
   OLDEST: 'date_asc',
 } as const;
 
-type TimeSortOrder = (typeof SortOrder)[keyof typeof SortOrder];
+type TimeSortOrder = (typeof SORT_ORDER)[keyof typeof SORT_ORDER];
 
 const HistoryPage = () => {
+  const { getParam, setParam } = useURLState();
+
   const [previewOpened, { open: openPreview, close: closePreview }] =
     useDisclosure(false);
   const [selectedDocId, setSelectedDocId] = useState<string | null>(null);
@@ -26,20 +29,26 @@ const HistoryPage = () => {
   const [selectedDocToDelete, setSelectedDocToDelete] =
     useState<HistoryFile | null>(null);
 
-  const [searchQuery, setSearchQuery] = useState('');
-  const [debounced] = useDebouncedValue(searchQuery, 200);
+  const [searchQuery, setSearchQuery] = useState(getParam('search') || '');
+  const [debouncedSearch] = useDebouncedValue(searchQuery, 200);
 
-  const [statusFilter, setStatusFilter] = useState<string | null>(null);
-  const [timeSort, setTimeSort] = useState<TimeSortOrder>(SortOrder.NEWEST);
-  const [activePage, setPage] = useState(1);
-  const [pageSize, setPageSize] = useState<string | null>('10');
+  const activePage = Number(getParam('page')) || 1;
+  const pageSize = getParam('limit') || '10';
+  const statusFilter = getParam('filterByStatus') || null;
+  const timeSort = (getParam('sort') as TimeSortOrder) || SORT_ORDER.NEWEST;
+
   const { data, isLoading } = useGetDocs({
     page: activePage - 1,
     limit: Number(pageSize) || 10,
-    search: debounced,
+    search: debouncedSearch,
     sortByDate: timeSort,
     filterByStatus: statusFilter || undefined,
   });
+
+  const totalPages = useMemo(
+    () => (data ? Math.ceil(data.total / Number(pageSize)) : 0),
+    [data, pageSize],
+  );
 
   const handlePreview = (id: string) => {
     setSelectedDocId(id);
@@ -53,6 +62,27 @@ const HistoryPage = () => {
     openDelete();
   };
 
+  const handleSearchChange = (value: string) => {
+    setParam('search', value, true);
+    setSearchQuery(value);
+  };
+
+  const handlePageChange = (page: number) => {
+    setParam('page', page.toString());
+  };
+
+  const handlePageSizeChange = (value: string | null) => {
+    setParam('limit', value, true);
+  };
+
+  const handleSortChange = (value: string | null) => {
+    setParam('sort', value as TimeSortOrder, true);
+  };
+
+  const handleStatusChange = (value: string | null) => {
+    setParam('filterByStatus', value || '', true);
+  };
+
   return (
     <div>
       <div className={styles.filters}>
@@ -60,7 +90,7 @@ const HistoryPage = () => {
           placeholder="Поиск по названию"
           leftSection={<IconSearch size="1rem" />}
           value={searchQuery}
-          onChange={(e) => setSearchQuery(e.currentTarget.value)}
+          onChange={(e) => handleSearchChange(e.target.value)}
         />
 
         <Select
@@ -75,18 +105,18 @@ const HistoryPage = () => {
             { value: 'pending', label: 'В обработке' },
           ]}
           value={statusFilter}
-          onChange={setStatusFilter}
+          onChange={handleStatusChange}
           clearable
         />
 
         <Select
           placeholder="Сортировка по времени"
           data={[
-            { value: SortOrder.NEWEST, label: 'Сначала новые' },
-            { value: SortOrder.OLDEST, label: 'Сначала старые' },
+            { value: SORT_ORDER.NEWEST, label: 'Сначала новые' },
+            { value: SORT_ORDER.OLDEST, label: 'Сначала старые' },
           ]}
           value={timeSort}
-          onChange={(value) => setTimeSort(value as TimeSortOrder)}
+          onChange={handleSortChange}
         />
       </div>
 
@@ -106,14 +136,14 @@ const HistoryPage = () => {
             <div className={styles.pagination}>
               <Pagination
                 value={activePage}
-                onChange={setPage}
-                total={Math.ceil(data.total / Number(pageSize))}
+                onChange={handlePageChange}
+                total={totalPages}
                 color={'var(--color-blue)'}
               />
 
               <Select
                 value={pageSize}
-                onChange={setPageSize}
+                onChange={handlePageSizeChange}
                 placeholder="Количество элементов на странице"
                 w={70}
                 data={[
