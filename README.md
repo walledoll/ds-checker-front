@@ -1,50 +1,128 @@
-# React + TypeScript + Vite
+# 📄 Сервис проверки цифровых подписей
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+> **Frontend** — React + TypeScript + FSD + Mantine UI  
+> Проверяйте ЭЦП, просматривайте XML, управляйте очередью, получайте отчёты и уведомления.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 🎥 Демонстрация
 
-## Expanding the ESLint configuration
+<div align="center">
+  <img src="public/demo.gif" alt="Демонстрация функционала" width="800"/>
+</div>
 
-If you are developing a production application, we recommend updating the configuration to enable type aware lint rules:
+---
 
-- Configure the top-level `parserOptions` property like this:
+## 🚀 Описание
 
-```js
-export default tseslint.config({
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-})
+Сервис позволяет пользователям загружать документы для проверки их электронной цифровой подписи (ЭЦП). После загрузки документ помещается в очередь на проверку. По завершении пользователь получает детальный отчёт, может просмотреть содержимое файла (включая XML), удалить документ из системы или повторно запустить проверку.
+
+---
+
+## 🧩 Технологический стек
+
+- **Frontend**: React 18 + TypeScript
+- **State Management**: Zustand
+- **Routing**: React Router v6
+- **API Queries**: React Query (TanStack Query)
+- **Forms & Validation**: React Hook Form + Zod
+- **UI Components**: Mantine UI
+- **XML Viewer**: react-xml-viewer
+- **Styling**: CSS Modules
+- **Architecture**: Feature-Sliced Design (FSD)
+- **Build Tool**: Vite 
+
+---
+
+## 🔐 Авторизация
+
+### Вход / Регистрация
+
+- Используется `React Hook Form` + `Zod` для валидации полей.
+- При успешной авторизации сохраняется токен в `localStorage`.
+- Настройка редиректов после логина/регистрации.
+
+**API Endpoints:**
+```http
+POST /v1/auth/login          → Вход
+POST /v1/auth/registration   → Регистрация
+POST /v1/auth/logout         → Выход
+POST /v1/auth/change-password → Смена пароля
+GET  /v1/users/me            → Профиль пользователя
 ```
 
-- Replace `tseslint.configs.recommended` to `tseslint.configs.recommendedTypeChecked` or `tseslint.configs.strictTypeChecked`
-- Optionally add `...tseslint.configs.stylisticTypeChecked`
-- Install [eslint-plugin-react](https://github.com/jsx-eslint/eslint-plugin-react) and update the config:
+---
 
-```js
-// eslint.config.js
-import react from 'eslint-plugin-react'
+## 📂 Работа с документами
 
-export default tseslint.config({
-  // Set the react version
-  settings: { react: { version: '18.3' } },
-  plugins: {
-    // Add the react plugin
-    react,
-  },
-  rules: {
-    // other rules...
-    // Enable its recommended rules
-    ...react.configs.recommended.rules,
-    ...react.configs['jsx-runtime'].rules,
-  },
-})
+### Загрузка файлов
+
+- Пользователь загружает один или несколько файлов (PDF, XML, DOCX и др.).
+- Файлы отправляются на бэкенд через `POST /v1/documents`.
+- После загрузки документ добавляется в очередь проверки.
+
+### Просмотр содержимого
+
+- Для XML-файлов используется `react-xml-viewer` с подсветкой синтаксиса.
+- Для других форматов — предварительный просмотр в HTML (`GET /v1/documents/{document_id}/preview`).
+
+### Удаление документа
+
+- Пользователь может удалить документ из системы через кнопку «Удалить».
+- API: `DELETE /v1/documents/{document_id}`
+
+---
+
+## ⚙️ Управление задачами проверки
+
+### Запуск проверки
+
+- После загрузки документ автоматически попадает в очередь.
+- Можно запустить проверку вручную (если нужно перезапустить): `POST /v1/jobs`
+
+### Проверка статуса
+
+- Статус задачи можно отслеживать в реальном времени через `GET /v1/jobs/{job_id}`
+- Реализован polling через `React Query` с автообновлением каждые 5 секунд.
+
+### Отчёт о проверке
+
+- После завершения проверки доступен отчёт: `GET /v1/documents/{document_id}/report`
+- Отчёт содержит:
+  - Статус подписи (валидна/невалидна)
+  - Информация о сертификате
+  - Детали ошибок (если есть)
+
+---
+
+## 🔔 Уведомления
+
+- Все ключевые события (успешная загрузка, завершение проверки, ошибка)
+- Уведомления могут быть:
+  - Успешными (зелёные)
+  - Предупреждающими (жёлтые)
+  - Ошибочными (красные)
+
+---
+
+## 🛠️ Установка и запуск
+
+```bash
+# Клонирование репозитория
+git clone https://github.com/yourname/ds-checker-front.git
+cd ds-checker-front
+
+# Установка зависимостей
+npm install
+
+# Запуск dev-сервера
+npm run dev
+
+# Сборка для продакшена
+npm run build
 ```
+
+> **Примечание**: Убедитесь, что бэкенд запущен и доступен по адресу `http://localhost:3001` (или другому, указанному в `.env`).
+
+---
+
